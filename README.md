@@ -1,4 +1,12 @@
-# OBRI — The Open Brain Reconstruction Initiative
+# Voyager — Digital Life
+
+**Building digital nervous systems, and testing how much of a biological circuit can be reconstructed from measurement.** *(formerly OBRI — the Open Brain Reconstruction Initiative)*
+
+🎥 **Watch the research unfold — YouTube:** https://www.youtube.com/@voyagerneuroscience-g2s
+📄 **Media index (videos ↔ experiments):** [MEDIA_INDEX.md](MEDIA_INDEX.md)
+
+---
+
 
 **Reconstructing neural circuits — from connectome to plasticity — and measuring honestly how
 much is actually recoverable.**
