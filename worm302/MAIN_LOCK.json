@@ -1,0 +1,23 @@
+{
+ "locked": "2026-12-27 17:50",
+ "main_version": 12,
+ "rule": "SCORING_ERROR.md",
+ "abilities": [
+  "straight course",
+  "back-up",
+  "food by smell",
+  "salt",
+  "slowing",
+  "eating",
+  "nose touch",
+  "harmful chemical",
+  "CO2",
+  "temperature",
+  "light",
+  "scent",
+  "rest when full",
+  "defecation",
+  "tap"
+ ],
+ "note": "Main became the cells-only worm . Locked: YES within error in both checks of nopyK8w (.22 seed 7001, .21 seed 7002). Search left out: the body reading disagrees. Version 11 lock: out/MAIN_LOCK.v11.json."
+}
