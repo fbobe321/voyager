@@ -1,4 +1,4 @@
-"""innate/sigcheck.py <npz> <seed> : the signal check (idea from the r-elegans project, the owner 2026-12-27: try both). For each cell on the paths of the open abilities: its voltage, its release threshold, how steep it
+"""innate/sigcheck.py <npz> <seed> : the signal check (the idea of such a check is credited to the r-elegans project, github.com/nih-niddk-mbs/r-elegans; no code of theirs is used). For each cell on the paths of the open abilities: its voltage, its release threshold, how steep it
 is, how much it lets through, and how much that changes, while crawling forward, while backing, and at tail touch. A cell is flagged STUCK LOW (output under .05 and hardly moving), STUCK HIGH (over .95) or FLAT
 (spread under .03). Reads only."""
 import sys, os, json

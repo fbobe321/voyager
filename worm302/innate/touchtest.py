@@ -10,7 +10,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); A = sys.argv[:]; sys.argv = ['x']
 from abilities import *
 import innate as I_
-# TAP=1 (2026-12-20 evening, the owner: score all 18): a seventh group gets a tap = the front touch AND, written into the sense signal by this script, the same signal on the tail touch cells at the same moment. The plate itself cannot touch two places at once; the plate code is not changed
+# TAP=1 : a seventh group gets a tap = the front touch AND, written into the sense signal by this script, the same signal on the tail touch cells at the same moment. The plate itself cannot touch two places at once; the plate code is not changed
 # HARSH_AT: where on the body the harsh push lands (0 head, 1 tail; .5 in the first runs, which the plate reads as the rear half). TAILSENSE=1: the tail touch is delivered to the tail touch cells only (signal 0.9 for 0.5 s), with NO push on the body, so a speed-up cannot be the push itself
 SCAN = os.environ.get('SCAN') == '1'
 PROBE = [c_ for c_ in os.environ.get('PROBE', '').split(',') if c_]

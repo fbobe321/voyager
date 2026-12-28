@@ -16,6 +16,7 @@ from brain import *
 from brain import AWCL_, AWCR_
 import numpy as np, torch
 TAILN = int(os.environ.get('TAILN', 7)); KT = float(os.environ.get('KT', 2.0)); AMP = float(os.environ.get('AMP', 2.0))
+HOMEO = os.environ.get('HOMEO', ''); HO_N = int(1200); HO_G = float(os.environ.get('HO_G', 2.)); HO_MAX = float(os.environ.get('HO_MAX', 30.))
 SPLIT = float(os.environ.get('SPLIT', 0.)); ZHAZ = float(os.environ.get('ZHAZ', 0.)); ZCELL = float(os.environ.get('ZCELL', 0.)); DIFF_PVC = os.environ.get('DIFF_PVC') == '1'; ZTRIG = float(os.environ.get('ZTRIG', 0.)); ZDIFF = float(os.environ.get('ZDIFF', 0.)); ZVETO = float(os.environ.get('ZVETO', 0.)); VETO_PVC = os.environ.get('VETO_PVC') == '1'; ZFWD = float(os.environ.get('ZFWD', 0.)); FWD_S = float(os.environ.get('FWD_S', 2.)); FWD_AMP = float(os.environ.get('FWD_AMP', 4.)); RATE = float(os.environ.get('RATE', 2.0)); SEEK = float(os.environ.get('SEEK', 0.)); TURN = float(os.environ.get('TURN_AMP', 0.)); TRIM = float(os.environ.get('TRIM', 0.)); TRIM_S = float(os.environ.get('TRIM_S', 20.)); TRIM_LOCAL = os.environ.get('TRIM_LOCAL') == '1'; TRIM_FREEZE = float(os.environ.get('TRIM_FREEZE', 0.)); REB = float(os.environ.get('REB', 4.)); REB_S = float(os.environ.get('REB_S', 2.)); TRIM_HEAD = float(os.environ.get('TRIM_HEAD', 0.)); TURN_S = float(os.environ.get('TURN_S', 2.0)); SMELL_S = 10.; SMELL_FLOOR = float(os.environ.get('SMELL_FLOOR', 0.25)); AVG_S = 30.; LATCH_S = float(os.environ.get('LATCH_S', 2.8)); REFR_S = float(os.environ.get('REFR_S', 3.0)); LATCH = os.environ.get('LATCH', '1') != '0'
 TAU_FIX = os.environ.get('TAU_FIX') == '1'
 FOOD_IN = [float(x) for x in os.environ['FOOD_IN'].split(',')] if os.environ.get('FOOD_IN') else None      # 26 Dec : FOOD_IN=fs,fd,fh switches on brain.py's SPEC 15 input (food at the nose drives NSM by fs*(1+fh*hunger)*pumping and the dopamine cells CEP/ADE/PDE by fd), which start63's file does not carry, so hunger reaches the receptor layer. Wired worms only; the plain arm stays as built
@@ -23,7 +24,7 @@ AOSC = [float(x) for x in os.environ['AOSC'].split(',')] if os.environ.get('AOSC
 AVA_A = [float(x) for x in os.environ['AVA_A'].split(',')] if os.environ.get('AVA_A') else None      # 27 Dec: AVA_A=chem,gap,rect: AVA's chemical connections onto the A-class motor cells times chem, its electrical contacts with them times gap; rect=1 lets current pass those contacts only from the motor cell to AVA (Liu 2017, from memory): at rest AVA drains them, a depolarised AVA cannot push them electrically
 NOSTRETCH = os.environ.get('NOSTRETCH', '')      # 26 Dec, ability 20 (body sense; pass rule in MAIN.md 16:58): NOSTRETCH=all cuts the worm's feeling of its own bend (kp, ka, kh, kd, fl = 0); NOSTRETCH=head cuts only the head cells' (kh). Wired worms only; a test switch, never a setting of main
 REST_FIX = [c_ for c_ in os.environ.get('REST_FIX', '').split(',') if c_]; RF_N = 800; REST_AT = float(os.environ.get('REST_AT', .23)); RF_LOGIT = float(np.log(REST_AT / (1 - REST_AT)))
-KOSET = os.environ.get('KOSET', '').split('|') if os.environ.get('KOSET') else []; KO_G = int(os.environ.get('G', 8))      # KOSET='|AVAL+AVAR|AVBL+AVBR' (25 Dec, the owner: knockout analysis of the back-up): one run, worm groups with different cells silenced (output held at 0 every step); worm i gets set number (i mod G) mod n; the first, empty, set is the intact worm
+KOSET = os.environ.get('KOSET', '').split('|') if os.environ.get('KOSET') else []; KO_G = int(os.environ.get('G', 8))      # KOSET='|AVAL+AVAR|AVBL+AVBR' : one run, worm groups with different cells silenced (output held at 0 every step); worm i gets set number (i mod G) mod n; the first, empty, set is the intact worm
 BACK_AT = float(os.environ.get('BACK_AT', 0.)); HAZ_CELLS = os.environ.get('HAZ_CELLS', ''); HAZ_GAIN = float(os.environ.get('HAZ_GAIN', 0.)); HAZ_FLOOR = float(os.environ.get('HAZ_FLOOR', 0.)); HAZ_MIN = float(os.environ.get('HAZ_MIN', -3.)); ZFLOOR = float(os.environ.get('ZFLOOR', 0.))      # 12:23 review 2026-12-24 (experiments/FOOD-BACKUPS): floor on the spread the cell trigger divides by, so flutter alone cannot reach ZTRIG; 0 = unchanged (1e-3)
 ZEND = float(os.environ.get('ZEND', 0.)); END_CELLS = os.environ.get('END_CELLS', 'PVCL+PVCR'); END_HOLD = float(os.environ.get('END_HOLD', 2.))      # 8-hour review 2026-12-23, TAIL-END: see the ZEND block in tick()
 BK = [i for i, n in enumerate(NM) if re.match(r'AV[ADE]', n)]; FWC = [i for i, n in enumerate(NM) if re.match(r'AVB|PVC', n)]
@@ -50,7 +51,10 @@ PLOC = localfield()
 RF_IX = [NM.index(c_) for c_ in REST_FIX]
 class InnateBrain(Brain):
     def __init__(s, *a, kt=None, clamp=None, seek=None, turn=None, trim=None, **k):
-        super().__init__(*a, **k); s.PT = torch.as_tensor(PT, device=s.dev); s.kt = torch.full((s.B, 1), KT, device=s.dev) if kt is None else torch.as_tensor(kt, device=s.dev).float()[:, None]
+        super().__init__(*a, **k)
+        if getattr(s, 'abil', None) and float(os.environ.get('FOOD_AWA', 0)): s.SI = s.SI.clone(); s.SI[[KEY.index('smellA'), KEY.index('smellB')], :] += float(os.environ['FOOD_AWA']) * torch.as_tensor([n_ in ('AWAL', 'AWAR') for n_ in NM], device=s.dev).float()      # 27 Dec 20:00 : food smell into AWA too (a rise in either smell excites it); without this only AWC smells food. A test switch
+        if getattr(s, 'abil', None) and os.environ.get('PCUT'): s.P = s.P * torch.as_tensor([not re.match(os.environ['PCUT'] + '$', n_) for n_ in NM], device=s.dev)[:, None]      # 27 Dec: these cells (regex) do not feel their bend; held-straight test only
+        s.PT = torch.as_tensor(PT, device=s.dev); s.kt = torch.full((s.B, 1), KT, device=s.dev) if kt is None else torch.as_tensor(kt, device=s.dev).float()[:, None]
         s.on = torch.zeros(s.B, device=s.dev); s.refr = torch.zeros(s.B, device=s.dev); s.clamp = clamp; s.ext = None; s.nlatch = torch.zeros(s.B, device=s.dev); s.avg = torch.zeros(s.B, device=s.dev); s.var = torch.full((s.B,), 1e-2, device=s.dev); s.age = 0.; s.seek = SEEK if seek is None else seek; s.turn = TURN if turn is None else turn; s.trim = TRIM if trim is None else trim; s.tint = torch.zeros(s.B, device=s.dev); s.tloc = torch.zeros(s.B, NJ, device=s.dev); s.PL = torch.as_tensor(PLOC, device=s.dev); s.tleft = torch.zeros(s.B, device=s.dev); s.sm = None; s.sv = None; s.gen = torch.Generator(device=s.dev); s.gen.manual_seed(int(a[2]) + 777); s.iBK = torch.as_tensor(BK, device=s.dev); s.iFWC = torch.as_tensor(FWC, device=s.dev); s.iTV = torch.as_tensor(TV, device=s.dev); s.iTD = torch.as_tensor(TD, device=s.dev); s.iDORS = torch.as_tensor(DORS, device=s.dev); s.iVENT = torch.as_tensor(VENT, device=s.dev)
     def tick(s, M=None, learn=True):
         if KOSET:
@@ -143,6 +147,7 @@ class InnateBrain(Brain):
             s.ns_ = 1; s.x_['kh'] = s.x_['kh'] * 0
             if NOSTRETCH == 'all': s.x_['kp'] = s.x_['kp'] * 0; s.x_['ka'] = s.x_['ka'] * 0; s.c['kd'] = s.c['kd'] * 0; s.c['fl'] = s.c['fl'] * 0
         if os.environ.get('KA_X') and not hasattr(s, 'kax_') and getattr(s, 'abil', None): s.kax_ = True; s.x_['ka'] = s.x_['ka'] * float(os.environ['KA_X'])      # 27 Dec, branch nopy: the brain's own stretch feeling of the A-class motor cells (each feels the joints behind it), times KA_X: the cell-side form of the Python tail rhythm. Wired worms only
+        if os.environ.get('KP_X') and not hasattr(s, 'kpx_') and getattr(s, 'abil', None): s.x_['kp'] = s.x_['kp'] * float(os.environ['KP_X']); s.kpx_ = 1      # 27 Dec: strength of the forward (B) cells' feeling of the bend ahead (body sense test read slope 1.71 against the real .62)
         if (AOSC or AVA_A) and not hasattr(s, 'ao_') and getattr(s, 'abil', None):
             s.ao_ = True; iA_ = [i for i, n in enumerate(NM) if re.match(r'[DV]A\d', n)]; iO_ = [i for i, n in enumerate(NM) if re.match(os.environ.get('AOSC_CELLS', r'[DV]A\d'), n)]; s.iO_ = torch.as_tensor(iO_, device=s.dev); s.aw_ = torch.zeros(s.B, len(iO_), device=s.dev); iV_ = [NM.index('AVAL'), NM.index('AVAR')]; s.iA_ = torch.as_tensor(iA_, device=s.dev)      # AOSC_CELLS (regex, default all A-class): which cells carry the rhythm term, e.g. the tail ones only
             if AVA_A:
@@ -150,7 +155,7 @@ class InnateBrain(Brain):
                 ga_A = torch.isin(s.ga, tA_) & torch.isin(s.gb, tV_); gb_A = torch.isin(s.gb, tA_) & torch.isin(s.ga, tV_); gm_ = ga_A | gb_A; s.gj = s.gj.clone(); s.gj[:, gm_] = s.gj[:, gm_] * AVA_A[1]; s.gs = s.z().index_add(1, s.ga, s.gj).index_add(1, s.gb, s.gj)
                 s.rp_ = (torch.where(ga_A, s.ga, s.gb)[gm_], torch.where(ga_A, s.gb, s.ga)[gm_], gm_) if len(AVA_A) > 2 and AVA_A[2] else None; print('AVA_A', int(m_.sum()), 'chemical,', int(gm_.sum()), 'electrical contacts changed', flush=True)
         if FOOD_IN and 'fs' not in s.c and getattr(s, 'abil', None): s.c.update({k_: torch.full((s.B, 1), v_, device=s.dev) for k_, v_ in zip(('fs', 'fd', 'fh'), FOOD_IN)})
-        if TAU_FIX and not hasattr(s, 'tf_'):      # 26 Dec (12:23 review, experiments/STUCK-CELLS/RESULT.md; the owner 11:53 yes to fixing the stuck cells): PLM and PVM take the front touch cell ALM's class slowness (w_tau 5 s and 21 s against 0.11 s made them saturate for 20 s after one touch); input gain left as built
+        if TAU_FIX and not hasattr(s, 'tf_'):      # 26 Dec : PLM and PVM take the front touch cell ALM's class slowness (w_tau 5 s and 21 s against 0.11 s made them saturate for 20 s after one touch); input gain left as built
             from live0 import CI as CI_, CLS as CLS_
             for c_ in ('PLML', 'PLMR', 'PVM'): i_ = NM.index(c_); s.tau[:, i_] = s.tau[:, i_] / s.w['w_tau'][:, int(CI_[i_])] * s.w['w_tau'][:, CLS_.index('ALM')]
             s.tf_ = 1
@@ -161,4 +166,12 @@ class InnateBrain(Brain):
             if s.k == RF_N and s.rfn_:
                 B_ = [getattr(sys.modules[c_.__module__], 'BETA') for c_ in type(s).__mro__ if hasattr(sys.modules.get(c_.__module__), 'BETA')][0]
                 g_ = torch.broadcast_to(B_ * s.ln.exp(), s.v.shape)[:, RF_IX]; th_ = torch.broadcast_to(s.th, s.v.shape).clone(); th_[:, RF_IX] = s.rf_ / s.rfn_ - RF_LOGIT / g_; s.th = th_
+        if HOMEO and s.k <= HO_N:      # 27 Dec 19:25 (signal check, sigcheck.py): cells whose drive never comes near their release threshold (AWA, AIY, AIZ, AIB, PDE) or that hardly answer (DVA) pass nothing on. Once, over seconds 10 to 30 of life,
+            # the cell's own drive is averaged (mean and spread in time); then its threshold is set one spread above that mean and its steepness to HO_G per spread (never less steep than before, at most HO_MAX times). A cell property, no ability rule
+            if not hasattr(s, 'ho_'): s.hx_ = [NM.index(c_) for c_ in HOMEO.split('+')]; s.ho_ = [torch.zeros(s.B, len(s.hx_), device=s.dev) for _ in (0, 1)]; s.hn_ = 0
+            if s.k > HO_N // 3: v_ = s.v[:, s.hx_]; s.ho_[0] += v_; s.ho_[1] += v_ ** 2; s.hn_ += 1
+            if s.k == HO_N and s.hn_:
+                B_ = [getattr(sys.modules[c_.__module__], 'BETA') for c_ in type(s).__mro__ if hasattr(sys.modules.get(c_.__module__), 'BETA')][0]
+                m_ = s.ho_[0] / s.hn_; sd_ = (s.ho_[1] / s.hn_ - m_ ** 2).clamp(min=1e-10).sqrt(); ln_ = torch.broadcast_to(s.ln, s.v.shape).clone(); l0_ = ln_[:, s.hx_]
+                ln_[:, s.hx_] = (HO_G / sd_ / B_).log().clamp(min=l0_, max=l0_ + math.log(HO_MAX)); th_ = torch.broadcast_to(s.th, s.v.shape).clone(); th_[:, s.hx_] = m_ + sd_; s.th, s.ln = th_, ln_
         return ev_

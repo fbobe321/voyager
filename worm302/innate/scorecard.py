@@ -35,7 +35,7 @@ if part == 'cue':      # added 2026-12-21 . On the food plate CO2 comes only fro
     # First version (a point source 6 mm from the start, distance as the measure) was dropped after its smoke run on start66, before any counted run: a crawling worm ends 9 to 11 mm from any point with or without the rule, and the CO2 level at the nose was 0.006, under the sense noise.
     # Arms: ALL | NOCUE (every ability but salt, gas, temperature, scent: the same mobile worm without the rule) | PLAIN. Measure per worm: the cue's level at the nose averaged over the last 300 s minus over 30 to 60 s. Right direction: DOWN.
     CUE = ('a05_salt', 'a12_gas', 'a13_temp', 'a15_scent', 'a20_wire'); qq = (torch.arange(GR, device=dev) + .5) * DX      # a20_wire added 22 Dec 23:35: with the rules off (OFF=...) the arm without the cue rules is also the arm without the hand-made sense connections
-    for cue, fi, amp, sig in [c for c in (('co2', 2, 1., 10.), ('scent', 3, 2., 6.)) if os.environ.get('CUE_ONLY', c[0]) == c[0]]:      # CUE_ONLY=co2 or scent (23 Dec, the owner: make the full check faster): one plate per job, so the two run side by side
+    for cue, fi, amp, sig in [c for c in (('co2', 2, 1., 10.), ('scent', 3, 2., 6.)) if os.environ.get('CUE_ONLY', c[0]) == c[0]]:      # CUE_ONLY=co2 or scent : one plate per job, so the two run side by side
         hill = amp * torch.exp(-.5 * ((qq[:, None] - SIZE / 2) ** 2 + (qq[None, :] - SIZE / 2) ** 2) / sig ** 2)
         for arm in ('ALL', 'NOCUE', 'PLAIN'):
             if NOCUE_WIRE and arm == 'NOCUE':      # 24 Dec (NOCUE-CONTROL/SPEC.md): NOCUE keeps a20_wire, driven only by the lines in NOCUE_WIRE

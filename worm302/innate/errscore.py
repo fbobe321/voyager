@@ -1,7 +1,7 @@
-"""innate/errscore.py : main's count the old way and within measurement error (rule: SCORING_ERROR.md, the owner 2026-12-26). Reads only; changes nothing.
+"""innate/errscore.py : main's count the old way and within measurement error . Reads only; changes nothing.
 Error E of a condition = standard deviation (n-1) of its number over the four repeat runs of main v11: b22 (7001), b17, b20, b21s7002."""
 import sys, glob, json, os, statistics
-H = os.path.dirname(os.path.abspath(__file__)); RUNS = ['main_v11_b22', 'main_v11_b17', 'main_v11_b20', 'main_v11_b21s7002']; JUDGE = sys.argv[1:] or ['main_v12_b22', 'main_v12_b21s7002']
+H = os.path.dirname(os.path.abspath(__file__)); RUNS = ['main_v11_b22', 'main_v11_b17', 'main_v11_b20', 'main_v11_b21s7002']; JUDGE = sys.argv[1:] or ['main_v13_b22', 'main_v13_b21s7002']
 def load(name):
     D = {}
     for f in sorted(glob.glob(f'{H}/../out/gq/*_mt_{name}_*/log')):

@@ -9,7 +9,7 @@ BK = [I_.NM.index(x) for x in ('AVAL', 'AVAR', 'AVEL', 'AVER', 'AVDL', 'AVDR')];
 def hold(b, a, z, K, frac):      # joints a..z get the bend K (1/mm); the head part stays as it is, the part behind turns as a whole and keeps its own bends
     l_ = 1. / 25; cu = b.curv().clone(); cu[:, a:z + 1] = cu[:, a:z + 1] * (1 - frac) + K * frac; b.th = torch.cat([b.th[:, :1], b.th[:, :1] + torch.cumsum(cu * l_, 1)], 1)
 def run(cut, a, z, K):
-    I_.NOSTRETCH = 'all' if cut else ''
+    I_.NOSTRETCH = 'all' if cut else NS0
     if cut: os.environ['KT_CELL'] = '0'
     else: os.environ['KT_CELL'] = KT0
     I_.LATCH = os.environ.get('LATCH', '1') != '0'; w = Hatchling(C, dev, seed, abil='all'); V = w.w_; V.often = 0.
@@ -25,7 +25,10 @@ def run(cut, a, z, K):
         if k % 4 == 0 and now[0] >= T0: X.append(w.body.curv().float().cpu().numpy()); F.append((w.o[:, BK].mean(1) < .5).cpu().numpy())
     X, F = np.array(X), np.array(F); n = F.sum(0); g = n >= (5 if SM else 100); sd = np.array([X[F[:, i], i].std(0) if g[i] else np.full(24, np.nan) for i in range(W)]); mn = np.array([X[F[:, i], i].mean(0) if g[i] else np.full(24, np.nan) for i in range(W)])
     q = lambda M, i, j: float(np.nanmean(M[:, i:j + 1])); return dict(sd_behind=q(sd, 15, 18), sd_ahead=q(sd, 4, 7), sd_short_behind=q(sd, 13, 16), mean_behind=q(mn, 15, 23), mean_behind_se=float(np.nanstd(np.nanmean(mn[:, 15:24], 1)) / max(g.sum(), 1) ** .5), held=q(mn, 8, 14), forward_share=float(F.mean()), worms=int(g.sum()), per_worm=np.nanmean(mn[:, 15:24], 1).round(3).tolist())
-KT0 = os.environ.get('KT_CELL', '0')
+KT0 = os.environ.get('KT_CELL', '0'); NS0 = os.environ.get('NOSTRETCH', '')
+if os.environ.get('CL_QUICK') == '1':      # 27 Dec 20:00: which bend line keeps the tail moving: free and held straight only, no verdict
+    r = {a: run(False, *q) for a, q in (('free', (None, None, 0.)), ('straight', (8, 14, 0.)))}; [print(a, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in x.items() if k != 'per_worm'}) for a, x in r.items()]
+    print(f"QUICK straight/free behind {r['straight']['sd_behind'] / r['free']['sd_behind']:.2f} (main .99, 1.03; mark at most .6; real: drops) | behind while held {r['straight']['sd_behind']:.2f}"); sys.exit(0)
 for nm, c_ in (('intact', False), ('cut', True)):
     arms = [('free', None, None, 0.), ('straight', 8, 14, 0.), ('+6', 8, 14, 6.), ('-6', 8, 14, -6.)] + ([] if c_ else [('+3', 8, 14, 3.), ('-3', 8, 14, -3.), ('short', 11, 12, 0.)]); r = {}
     for arm, a, z, K in arms: r[arm] = run(c_, a, z, K); print(nm, arm, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in r[arm].items() if k != 'per_worm'}, flush=True)
