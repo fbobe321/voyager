@@ -148,7 +148,7 @@ def a16_rest(s):
     if os.environ.get('REST_CELLS') != '1': s.put(FWD, -1.5 * q); s.hz(-2. * q)      # REST_CELLS=1 (23 Dec, main session): the rule only switches RIS on (fullness is a state of the gut, not of a nerve cell); what RIS then does to the forward cells is left to NPL lines from RIS
     if os.environ.get('REST_CANCEL') == '1': s.cancel = s.cancel | (q > 0)      # 12:23 review, 23 Dec (default off, like TAIL_CANCEL): s.hz above lowers only the CHANCE back-ups; with the cell trigger at ZTRIG 2.5 (marginC) the full worm on food still backed up and lost row 16b on three boxes (speed 0.022-0.030 vs bar ~0.02). This also blocks the cell trigger while the worm rests
 
-REAR = IDX(r'DB0[67]$|VB1[01]$|DA0[89]$|VA1[12]$'); REAR_V = IDX(r'VB1[01]$|VA1[12]$'); REAR_D = IDX(r'DB0[67]$|DA0[89]$'); DEF_V = float(os.environ.get('DEF_V', 1.))      # DEF_V > 0 (2026-12-21): drive the ventral rear cells and hold the dorsal ones down by DEF_V times the drive, so the rear BENDS; with both sides driven alike the muscles pull against each other (qwen/defdiag_REPORT.md)
+REAR = IDX(r'DB0[67]$|VB1[01]$|DA0[89]$|VA1[12]$'); REAR_V = IDX(r'VB1[01]$|VA1[12]$'); REAR_D = IDX(r'DB0[67]$|DA0[89]$'); DEF_V = float(os.environ.get('DEF_V', 1.))      # DEF_V > 0 (2026-12-21): drive the ventral rear cells and hold the dorsal ones down by DEF_V times the drive, so the rear BENDS; with both sides driven alike the muscles pull against each other (measured in a side test)
 DEFN = IDX(r'AVL$|DVB$')
 @ability
 def a17_defecate(s):

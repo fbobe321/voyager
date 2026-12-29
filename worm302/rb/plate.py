@@ -1,4 +1,4 @@
-"""LEARN-302: batched point worms on a plate with a smell. Shapes: n landscapes, m worms each. mm and seconds, one step DT. (Qwen's two drafts had wrong axes in drift and lost the worms' state; rewritten by Claude.)"""
+"""LEARN-302: batched point worms on a plate with a smell. Shapes: n landscapes, m worms each. mm and seconds, one step DT. (Two earlier drafts had wrong axes in drift and lost the worms' state; rewritten.)"""
 import math,torch; DT=.5; SIZE=(90.,75.)
 def make_field(n,rng,dev,dtype=torch.float32):
     r=lambda:torch.rand(n,2,generator=rng,device=dev,dtype=dtype); return dict(c=torch.stack([r()*SIZE[0],r()*SIZE[1]],-1),s=torch.stack([15+20*r(),15+20*r()],-1),h=.4+.6*r())      # 2 bumps

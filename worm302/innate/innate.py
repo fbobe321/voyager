@@ -81,7 +81,7 @@ class InnateBrain(Brain):
                 zt_ = torch.maximum(zt_, (dc_ / s.cvar.sqrt().clamp(min=1e-3)).max(1).values * (ZTRIG / ZCELL))
             if ZVETO > 0 or ZFWD > 0:      # NEURON MOVE 2026-12-22 21:40 (8-hour review): FORWARD VETO. The cell trigger may flip only while the forward command cells (AVB, PVC) are NOT above their own running average by ZVETO spreads (tail touch drives PVC through PLM; the forward and backward command cells hold each other off). 0 = off
                 if not hasattr(s, 'iPVC'): s.iPVC = torch.as_tensor([i for i, n in enumerate(NM) if n.startswith('PVC')], device=s.dev)
-                f_ = s.o[:, s.iPVC].mean(1) if VETO_PVC else s.o[:, s.iFWC].mean(1)      # VETO_PVC=1 (review 21:50): PVC alone; Qwen cmdresp: tail touch raises PVC +0.32 but AVB only +0.04
+                f_ = s.o[:, s.iPVC].mean(1) if VETO_PVC else s.o[:, s.iFWC].mean(1)      # VETO_PVC=1 (review 21:50): PVC alone; measured: tail touch raises PVC +0.32 but AVB only +0.04
                 if s.age < 2 * DT3 or not hasattr(s, 'favg'): s.favg = f_.clone(); s.fvar = torch.full_like(f_, 1e-2)
                 df_ = f_ - s.favg; s.favg = torch.where(quiet, s.favg + a * df_, s.favg); s.fvar = torch.where(quiet, s.fvar + a * (df_ * df_ - s.fvar), s.fvar); s.zf_ = df_ / s.fvar.sqrt().clamp(min=1e-3); veto_ = (s.zf_ > ZVETO) if ZVETO > 0 else torch.zeros_like(dv, dtype=torch.bool)
             else: veto_ = torch.zeros_like(dv, dtype=torch.bool)
