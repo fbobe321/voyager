@@ -15,7 +15,7 @@ Twenty fresh seeds, strict marks that we set ourselves:
 ## What it does not do
 - **Not claimed:** body touch (the tail answer is too weak, 7 of 20 seeds), rest when full, and body sense (fails on both seeds tested).
 - **Too fast:** crawling forward it goes 0.37 mm/s, about twice a real worm, with 1.7 body waves a second against about 0.5. The speed mark is met only because it averages over back-ups and slow moments.
-- **No match with recordings of real brains** (signal propagation atlas, Randi et al. 2023): +0.01 and +0.02, below the bare contact counts (+0.10).
+- **No match with recordings of real brains** (signal propagation atlas, Randi et al. 2023): +0.02 and -0.02, below the bare contact counts (+0.09). Scored on 94 of the 141 stimulated cells (84 of them responded to their own stimulus and count); the rest are held back for a later test. The earlier figures here (+0.01 and +0.02) came from runs in which all but one of the 42 added lines were missing by mistake.
 - **Outside the network,** because the gut is not modelled: a fullness signal to RIS and a 47 s defecation clock.
 - No ion channels, no neuropeptides, no learning, no claim about newborn worms.
 
