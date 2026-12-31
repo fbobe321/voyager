@@ -1,20 +1,20 @@
-# AGENTS.md — the agent-native entry point to OBRI
+# AGENTS.md — the agent-native entry point to Voyager
 
 **Read this first.** If you are an AI agent (or a person who thinks like one), this single file
-tells you what OBRI is, how to **discover** its tooling, how to **retrieve an evidence-backed
+tells you what Voyager is, how to **discover** its tooling, how to **retrieve an evidence-backed
 claim and trace it to its source**, and how to **reproduce** a real experiment end-to-end — the
 whole `clone → read one doc → discover → retrieve evidence → reproduce` path, with copy-pasteable
 commands.
 
-OBRI is designed to be *navigated by an agent*: every scientific claim carries an id, an evidence
+Voyager is designed to be *navigated by an agent*: every scientific claim carries an id, an evidence
 level, a scope, a review status, and a provenance chain that lands on a public dataset. Nothing
 below asks you to trust a headline — it asks you to follow a trace.
 
 ---
 
-## 0. What OBRI is (and is not)
+## 0. What Voyager is (and is not)
 
-**OBRI (the Open Brain Reconstruction Initiative) is a reproducible, agent-native neuroscience
+**Voyager is a reproducible, agent-native neuroscience
 research platform.** It asks a precise question — *how much of a connectome-constrained neural
 circuit is actually recoverable from measurements?* — and it ships the machinery to ask that
 question honestly: a simulation/benchmark **framework**, a provenance-graph **knowledge base
@@ -24,13 +24,15 @@ preserved negatives).
 > **The platform is the deliverable.** The scientific findings are included as **evidence that the
 > platform is rigorous** — not as headline discoveries.
 
-**What OBRI is NOT** (it makes no such claim): mind uploading, consciousness preservation, or
+**What Voyager is NOT** (it makes no such claim): mind uploading, consciousness preservation, or
 biological reconstruction of any individual brain. It does not reconstruct memories, cognition, or
 identity. Every claim is evidence-tagged and scoped; negative results are kept visible on purpose.
 
 > **Naming note.** The repository's internal development name is **Project V**; you will see
 > `projectv/` as a package directory and occasional "Project V" strings in older docs. The public
-> project name is **OBRI**. They refer to the same thing.
+> project name is **Voyager**. Until December 2026 it was **OBRI** (the Open Brain Reconstruction
+> Initiative), so older docs, the `obri/` and `obri_rc/` folders and the OBRI-RC benchmark still
+> carry that name. They all refer to the same project.
 
 ---
 
@@ -53,7 +55,7 @@ identity. Every claim is evidence-tagged and scoped; negative results are kept v
 **Clone and orient:**
 
 ```bash
-git clone <this-repo> obri && cd obri
+git clone https://github.com/fbobe321/voyager && cd voyager
 python -m venv .venv && .venv/bin/pip install -e .[dev]   # numpy, scipy, pytest only
 sed -n '1,40p' README.md                                  # the one entry-point doc
 ```
@@ -62,7 +64,7 @@ sed -n '1,40p' README.md                                  # the one entry-point 
 
 ## 2. Discover the tools
 
-OBRI exposes four tool surfaces. You can discover all of them from a bare clone — no network, no
+Voyager exposes four tool surfaces. You can discover all of them from a bare clone — no network, no
 database required for the core path.
 
 ### 2.1 The Framework (simulate / reconstruct / benchmark)
@@ -75,7 +77,7 @@ database required for the core path.
 - `benchmark/`, `simulators/`, `models/` — the SNN utility/fidelity benchmark and model zoo.
 
 ### 2.2 ORKB — the evidence & provenance knowledge base
-ORKB is a provenance graph over OBRI's scientific records (publications, datasets, claims,
+ORKB is a provenance graph over Voyager's scientific records (publications, datasets, claims,
 experiments, reviews, measurements, source-refs). Its design invariant is **evidence discipline**:
 a claim cannot exist without a source-ref, and a claim cannot be marked `reviewed` without a review
 row.
@@ -171,7 +173,7 @@ claim id (claims_to_register.json)
 ```
 
 > **Provenance-hash honesty:** the `commit_hash` values in the registry (e.g. `1f97e24`, `db5210f`)
-> are freeze/review stamps from OBRI's **internal development history**; the result docs they tag
+> are freeze/review stamps from Voyager's **internal development history**; the result docs they tag
 > are what is shipped here, and this public repository carries a **squashed** history, so those
 > hashes are provenance *identifiers* (cross-referenced inside the result docs), not checkouts you
 > can `git show` in this clone. Trace by **path**, verify the frozen content in the doc.
@@ -185,7 +187,7 @@ The same recipe works for every claim — e.g. `CLM-SYNPHYS-RECOVERY-RECON` →
 
 ## 4. Reproduce a small experiment (end-to-end, < 1 minute, CPU-only)
 
-`EXP-REPRO-DEMO` is a fully self-contained, data-free reproduction of OBRI's central methodological
+`EXP-REPRO-DEMO` is a fully self-contained, data-free reproduction of Voyager's central methodological
 finding: **output/functional equivalence does not imply internal equivalence** — a reconstruction
 can reproduce almost every achievable measurement while recovering the hidden mechanism only weakly.
 

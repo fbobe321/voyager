@@ -1,8 +1,8 @@
 # Contributor Code of Conduct
 
-OBRI adopts the [Contributor Covenant](https://www.contributor-covenant.org), v2.1.
+Voyager adopts the [Contributor Covenant](https://www.contributor-covenant.org), v2.1.
 
-We pledge to make participation in OBRI a harassment-free experience for everyone,
+We pledge to make participation in Voyager a harassment-free experience for everyone,
 regardless of background or identity. We act and interact in ways that contribute to an
 open, welcoming, diverse, inclusive, and healthy scientific community. Unacceptable
 behavior includes harassment, personal attacks, and publishing others' private

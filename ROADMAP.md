@@ -1,11 +1,11 @@
-# OBRI Roadmap
+# Voyager Roadmap
 
 Progress is by **evidence-based completion**, not dates. Current program level on the
 achievement ladder (`docs/VALIDATION_CRITERIA.md`): **level 2** (predict an individual's
 unseen neural activity), with first level-3 probes. Levels 4–6 are explicitly unproven.
 
 ## Milestone 1 — Public foundation *(in progress)*
-Clean, reproducible repository: OBRI identity + README, install + runnable examples, tests
+Clean, reproducible repository: Voyager identity + README, install + runnable examples, tests
 + CI, initial research docs, contributor guidelines, explicit limitations. License and
 release-audit reviewed. **Gate:** first public push requires maintainer approval.
 

@@ -1,10 +1,10 @@
-# Contributing to OBRI
+# Contributing to Voyager
 
-Thank you for helping reconstruct neural circuits — honestly. OBRI's current focus is the
-fly connectome, biologically-grounded plasticity on real wiring, and the OBRI Reconstruction
-Challenge (OBRI-RC) benchmark (see [`README.md`](README.md) and
-[`docs/SCOREBOARD.md`](docs/SCOREBOARD.md)). Contributions range from code and tests to
-experiments, datasets plumbing, and scientific review.
+Thank you for helping reconstruct neural circuits — honestly. Voyager's current focus is a
+simulated worm (worm302), the fly connectome, biologically-grounded plasticity on real
+wiring, and the OBRI Reconstruction Challenge (OBRI-RC) benchmark (see
+[`README.md`](README.md) and [`docs/SCOREBOARD.md`](docs/SCOREBOARD.md)). Contributions
+range from code and tests to experiments, datasets plumbing, and scientific review.
 
 ## Ways to contribute
 - **Computational neuroscience** — connectome-constrained circuit models, neuron/synapse

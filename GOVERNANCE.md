@@ -1,6 +1,6 @@
 # Governance
 
-OBRI operates as a **maintainer-led research initiative**. Decisions are made on the basis
+Voyager operates as a **maintainer-led research initiative**. Decisions are made on the basis
 of **scientific evidence, reproducibility, and relevance to the mission**, not seniority.
 
 ## Who decides what

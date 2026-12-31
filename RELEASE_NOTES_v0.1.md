@@ -1,5 +1,7 @@
 # OBRI v0.1 — Release Notes
 
+> The project is now called **Voyager**. These notes keep the name it had at this release.
+
 **OBRI v0.1 is a reproducible, agent-native neuroscience research platform.** The platform is the
 deliverable. An agent or a person can clone the repo, read one entry-point doc, discover the
 tooling, retrieve an evidence-backed claim and trace it to a public source, and reproduce a small

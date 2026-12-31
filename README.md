@@ -43,13 +43,13 @@ No scripted moves. The real wiring map wasn't enough by itself, so we added 42 c
 **Reconstructing neural circuits — from connectome to plasticity — and measuring honestly how
 much is actually recoverable.**
 
-OBRI is an open, reproducible research project asking a precise scientific question: taking a
+Voyager is an open, reproducible research project asking a precise scientific question: taking a
 **connectome-constrained** neural circuit, can we (a) reproduce its measured activity, (b) make
 it change its own synapses through local, biologically-grounded plasticity, and (c) **predict
 changes measured in real nervous systems under conditions we did not fit** — while rigorously
 separating what is genuinely recovered from what only *looks* recovered?
 
-> **What OBRI is *not*.** OBRI has **not** achieved mind uploading, consciousness preservation,
+> **What Voyager is *not*.** Voyager has **not** achieved mind uploading, consciousness preservation,
 > or biological reconstruction of any individual brain, and makes **no** such claim. It does not
 > reconstruct memories, cognition, or identity. It is a reproducible, honestly-evaluated research
 > project. Every result below is tagged with its **evidence level**, and **negative results are
@@ -86,18 +86,21 @@ separating what is genuinely recovered from what only *looks* recovered?
 > multiscale convergence) oriented toward the whole-brain-emulation question. Some of that
 > exploratory code still lives under `experiments/` (e.g. `EXP-GN*`, `EXP-TB*`, `EXP-TC*`,
 > `EXP-NF*`) and on the scoreboard with its honest (often null) results. The **current** program
-> is narrower and more grounded: the fly connectome and biological plasticity, below. The old
-> "tracks / brain-uploading" framing is **not** OBRI's claim.
+> is narrower and more grounded: the simulated worm above, and the fly connectome and
+> biological plasticity, below. The old "tracks / brain-uploading" framing is
+> **not** Voyager's claim.
 
-## What OBRI currently works on
+## What Voyager currently works on
 
-1. **Fly connectome reconstruction.** Reproduce a published whole-brain *Drosophila* connectome
+1. **A simulated worm.** worm302 puts all 302 nerve cells of *C. elegans* in a body on a simulated
+   plate and measures what it can and can't do (see [`worm302/`](worm302)).
+2. **Fly connectome reconstruction.** Reproduce a published whole-brain *Drosophila* connectome
    simulation (the Shiu et al. leaky-integrate-and-fire model, 127,400 neurons / 14.69 M edges)
    and characterize what structure does and does not determine about dynamics.
-2. **Biologically-grounded plasticity (a unified local rule).** On the **real** mushroom-body
+3. **Biologically-grounded plasticity (a unified local rule).** On the **real** mushroom-body
    wiring, let the circuit change its own synapses via a local, dopamine-gated, three-factor rule
    — no global backpropagation — and test it against published fly-plasticity measurements.
-3. **The OBRI Reconstruction Challenge (OBRI-RC).** A versioned open benchmark that scores
+4. **The OBRI Reconstruction Challenge (OBRI-RC).** A versioned open benchmark that scores
    *how much of a neural generating system is reconstructed* on **three independent levels that
    are never collapsed** into one deceptive number (see below and [`docs/OBRI_RC_SPEC.md`](docs/OBRI_RC_SPEC.md)).
 
@@ -179,7 +182,7 @@ to be unlocked; the pipelines **auto-upgrade** to raw fidelity the moment real d
 ## Quickstart — reproduce a result in under a minute
 
 ```bash
-git clone <this-repo> obri && cd obri
+git clone https://github.com/fbobe321/voyager && cd voyager
 python -m venv .venv && .venv/bin/pip install -e .[dev]   # numpy, scipy, pytest
 .venv/bin/python -m pytest -q                              # fast suite (data tests skip)
 ```
@@ -214,7 +217,7 @@ The larger synthetic benchmark suite (T0/T1/T3, multiple seeds, baselines, leaka
 
 ## Contributing
 
-OBRI needs computational neuroscientists, ML researchers, data engineers, HPC folks, and
+Voyager needs computational neuroscientists, ML researchers, data engineers, HPC folks, and
 scientific reviewers. Scientific integrity is non-negotiable — held-out validation, simple
 baselines, noise ceilings, uncertainty, explicit evidence levels, and **negatives that stay**.
 Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md), and
@@ -222,5 +225,5 @@ Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md
 
 ## License & citation
 
-[Apache-2.0](LICENSE). Please cite via [`CITATION.cff`](CITATION.cff). OBRI is independent
+[Apache-2.0](LICENSE). Please cite via [`CITATION.cff`](CITATION.cff). Voyager is independent
 research and claims **no** institutional affiliation.

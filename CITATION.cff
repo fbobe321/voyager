@@ -1,23 +1,25 @@
 cff-version: 1.2.0
-title: "OBRI — The Open Brain Reconstruction Initiative"
-message: "If you use OBRI, please cite it using these metadata."
+title: "Voyager (formerly OBRI, the Open Brain Reconstruction Initiative)"
+message: "If you use Voyager, please cite it using these metadata."
 type: software
 authors:
-  - name: "The Open Brain Reconstruction Initiative (OBRI) contributors"
+  - name: "The Voyager contributors"
 abstract: >
-  OBRI is an open research project on computational reconstruction of neural circuits:
-  reproducing a connectome-constrained Drosophila simulation, learning biologically-grounded
+  Voyager is an open research project on computational reconstruction of neural circuits:
+  simulating a C. elegans worm with all 302 neurons in a body, reproducing a
+  connectome-constrained Drosophila simulation, learning biologically-grounded
   plasticity on real mushroom-body wiring via a unified local rule, and the OBRI Reconstruction
   Challenge (OBRI-RC) benchmark, which scores reconstruction on three independent levels
   (output, functional, mechanistic) that are never collapsed into one number. Results are
   reproducible, held-out where possible, and honestly evaluated, with negative results kept
-  visible. OBRI makes no claim of mind uploading, consciousness, or biological reconstruction
+  visible. Voyager makes no claim of mind uploading, consciousness, or biological reconstruction
   of any individual brain.
 license: Apache-2.0
-repository-code: "https://github.com/OWNER/obri"
+repository-code: "https://github.com/fbobe321/voyager"
 keywords:
   - computational neuroscience
   - connectomics
+  - C. elegans
   - Drosophila mushroom body
   - synaptic plasticity
   - neural reconstruction benchmark
