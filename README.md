@@ -2,8 +2,40 @@
 
 **Building digital nervous systems, and testing how much of a biological circuit can be reconstructed from measurement.** *(formerly OBRI — the Open Brain Reconstruction Initiative)*
 
-🎥 **Watch the research unfold — YouTube:** https://www.youtube.com/@voyagerneuroscience-g2s
-📄 **Media index (videos ↔ experiments):** [MEDIA_INDEX.md](MEDIA_INDEX.md)
+🎥 **Watch the research unfold — YouTube:** https://www.youtube.com/@voyagerneuroscience-g2s  
+📄 **Media index (videos ↔ experiments):** [MEDIA_INDEX.md](MEDIA_INDEX.md)  
+🌐 **Who is simulating this worm, an overview:** https://fbobe321.github.io/voyager/
+
+---
+
+## worm302: a digital worm with all 302 nerve cells
+
+![The nervous system of one simulated worm. Orange cells are active, white ones have just switched on.](docs/images/worm302-nervous-system.jpg)
+
+worm302 is a computer simulation of *C. elegans*, a worm one millimeter long. Its 302 simulated nerve cells drive a body that crawls on a simulated plate, with food, smells, salt, light and touch.
+
+No scripted moves. The real wiring map wasn't enough by itself, so we added 42 connections between its cells. Averaged over 20 test runs, version 16 meets our own marks for 17 abilities. The one thing timed by code is defecation, because the model has no gut. It has adult wiring and doesn't learn, and it has not been peer reviewed.
+
+**[Code, scores and limits](worm302)** · **[All videos](https://www.youtube.com/@voyagerneuroscience-g2s)**
+
+![The worm backs away from a touch on the nose, with its nerve cells below. Gold cells are active.](docs/images/worm302-nose-touch.jpg)
+
+| Watch it | Video |
+|---|---|
+| Turning | [A digital worm backs up, turns and heads back](https://youtu.be/iqNNqdWLBBc) |
+| Nose touch | [We touched a digital worm's nose](https://youtu.be/YomxXJY71dQ) |
+| Tap | [We tapped a digital worm. Watch its neurons](https://youtu.be/t4UlX_suBq4) |
+| Bright light | [This digital worm hates bright light](https://youtu.be/PttKAtbCCBs) |
+| Speed | [How fast is a digital worm?](https://youtu.be/3bnS1LwAy18) |
+| Backing up | [Nothing touched it. Watch this digital worm back up](https://youtu.be/6bo98_MTef0) |
+| Harmful chemical | [One bad drop, and this digital worm backs away](https://youtu.be/iM03W6nGZI0) |
+| Food by smell | [How do digital worms find food by smell?](https://youtu.be/u73q8lDg1Xk) |
+| Defecation | [Yes, even a digital worm has to go](https://youtu.be/u9NdXOuSKfk) |
+| Salt | [48 digital worms, one craving: salt](https://youtu.be/j_T0zRlMEns) |
+
+**[How the videos are made](video-creation)**, with every script, prompt and program.
+
+*Both pictures are drawn from the worm's own recorded activity. Cell shapes: Virtual Worm project, OpenWorm.*
 
 ---
 
@@ -24,7 +56,7 @@ separating what is genuinely recovered from what only *looks* recovered?
 > kept visible** — they are often the point.
 
 > **Status:** local release candidate (internal project name: *Project V*). Prepared for open
-> collaboration; nothing is published yet. See [`ROADMAP.md`](ROADMAP.md),
+> collaboration. See [`ROADMAP.md`](ROADMAP.md),
 > [`CONTRIBUTING.md`](CONTRIBUTING.md), and the source-of-truth [`docs/SCOREBOARD.md`](docs/SCOREBOARD.md).
 
 > **What this release is, in one line.** A **reproducible, agent-native neuroscience research
