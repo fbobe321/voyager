@@ -1,0 +1,9 @@
+# made or fetched on your own machine; other groups' data stays out of this repository
+rb/*.npz
+rb/shuf/
+bentley2016.csv
+rakowski.csv
+start63_*.npz
+runs/
+out/
+__pycache__/

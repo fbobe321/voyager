@@ -1,25 +1,55 @@
-# worm302: an embodied 302-neuron *C. elegans* model (adult wiring, learning off)
-Fast stage, one brain, two seeds. **Not a result yet and not peer reviewed.**
+# worm302: a simulated *C. elegans* with 302 neurons and a body (version 16)
 
-A 302-cell network, wired from the adult connectome, drives a 25-segment body on a simulated plate. Command cells, touch cells and motor cells produce crawling and back-ups; no ability rule
-runs outside the cells. Still outside: the gut-full signal and the defecation clock, because the gut is not modelled. Some connections and cell properties are set by hand on top of the wiring map
-(all are listed in `main_v13.env`), so this shows what the circuit can do with those additions, not that the wiring alone does it. Some of them are not in the wiring map.
+A network of all 302 neurons of the adult hermaphrodite, wired from the published connectome, moves a 25-segment body on a simulated plate with food, smells, salt, CO2, light, warmth and touch. Adult wiring, learning off. Not peer reviewed.
 
-## Where it stands (27 December 2026, main version 13)
-| Seed | Abilities of 20, within measurement error | Strict count | Not passed |
-|---|---|---|---|
-| 7001 | 17 | 17 | speed, search after food, body sense |
-| 7002 | 16 | 15 | speed, search after food, body sense, tap; harmful chemical passes only within measurement error |
+**Read this first.** On top of the wiring map we added 42 connections by hand (`LINES.md`). They supply 79 to 95% of the drive to the command neurons, and much of the behaviour comes from them, not from the wiring. The paper and the tables here measure how much.
 
-A partial pass counts as a fail. Body sense was last tested on version 12, where it failed on both seeds. Back-ups and search are counted on the moving body: 5.0 and 5.3 reversals a minute (real worms 3.0 to 5.4).
-The worm still spends almost half its time moving backward, which is why its speed over a whole run falls short.
-Version 12, the first one put here, scored 15 and 16 (13 and 15 strictly). Version 13 makes the command cells need a slightly stronger signal before they switch.
+## What it does
+Twenty fresh seeds, strict marks that we set ourselves:
+- **17 abilities pass on average.** 15 hold on 17 or more of 20 seeds. Two are unsteady: search after food (14 of 20) and nose touch (12 of 20). 6 of 20 seeds pass all 17 at once.
+- **With every connection between neurons at zero, 10 of the 17 still pass** on the added lines and the body alone. Back-up, turn, food by smell, scent of other worms and speed need the connections. Slowing and nose touch are mixed.
+- **Shuffled wirings do worse than none** on the touch answers.
+- **One parameter set alone does not hold up:** the best set by its own selection score, without differences between worms, passes 12.6 of 17 on average against 16.0. Version 16 rotates eight closely related sets.
 
-## What you need to run it
-`rb/conn_full.npz`, `rb/signs.npz`, `rb/muscle.npz`, `bentley2016.csv` are built from other groups' published data and are **not included**: Cook et al. 2019 (wiring and muscles), Fenyves et al. 2020 and CeNGEN (signs), Bentley et al. 2016 (monoamines).
-Put them where the names say, then, from this folder, on a machine with an NVIDIA card and PyTorch:
+## What it does not do
+- **Not claimed:** body touch (the tail answer is too weak, 7 of 20 seeds), rest when full, and body sense (fails on both seeds tested).
+- **Too fast:** crawling forward it goes 0.37 mm/s, about twice a real worm, with 1.7 body waves a second against about 0.5. The speed mark is met only because it averages over back-ups and slow moments.
+- **No match with recordings of real brains** (signal propagation atlas, Randi et al. 2023): +0.01 and +0.02, below the bare contact counts (+0.10).
+- **Outside the network,** because the gut is not modelled: a fullness signal to RIS and a 47 s defecation clock.
+- No ion channels, no neuropeptides, no learning, no claim about newborn worms.
 
-    env $(cat main_v13.env | tr '\n' ' ') TWAVE=1 DETERMINISTIC=1 TOPN=8 python innate/scorecard.py start63.npz 7001 free
+## Rebuild the tables (no graphics card, no other data)
+    pip install numpy
+    python tables.py
 
-`free` is one of the parts (`free`, `food`, `grad`, `cue`); touch is `innate/touchtest.py` with `ALLON=1 TAP=1 TAILSENSE=1 HARSH_AT=0.3`. Numbers differ a little between card types. `innate/errscore.py` and `innate/readpat.py` read our own
-run folders and are here to show how the counting is done. `wavetest.py` was missing from the first upload, so that one did not start.
+It prints ten tables from `results/`: abilities over the fresh seeds and per seed, the touch control, no connections, lines taken out, neurons removed, shuffled wirings, one parameter set, speed, and body sense.
+
+## Run the worm yourself
+You need an NVIDIA card, Python 3.11 or newer, PyTorch (we used 2.6 with CUDA 12.4) and NumPy, and four input files that hold **other groups' data and are not included**:
+
+| file | what to fetch | how to make it |
+|---|---|---|
+| `rb/conn_full.npz`, `rb/muscle.npz` | Cook et al. 2019, *Nature* 571:63, Supplementary Information 5, "Connectome adjacency matrices", corrected version (.xlsx) | `pip install openpyxl`, then `python inputs/build_wiring.py "<the xlsx file>"` |
+| `rb/signs.npz` | nothing by hand: the rule of Fenyves et al. 2020 and the CeNGEN expression data (Taylor et al. 2021) come with the `wormneuroatlas` package | `pip install wormneuroatlas`, then `python inputs/build_signs.py` |
+| `bentley2016.csv` | Bentley et al. 2016, *PLoS Comput Biol* 12:e1005283, supporting data: the monoamine connections | save here as CSV with four columns, sending neuron, receiving neuron, monoamine, receptor, and one header line; 2,626 rows |
+
+Rebuilt this way, wiring, muscles and signs are identical to the ones we used: 3,671 chemical pairs (550 calming in the table), 1,093 electrical pairs, 95 body-wall muscles.
+
+One run, for example the free plate with seed 7101:
+
+    python run.py full 7101 free
+
+`python run.py` alone lists the experiments and parts. For the shuffled wirings run `python make_shuffles.py` first. For the touch control run `innate/touchsham.py` with and without `NOSTIM=1` and compare the two `out/touch_vw.npz` files with `fair_control.py`. A run takes 5 to 30 minutes. On the same kind of card the numbers repeat exactly; other cards give slightly different worms. We used RTX 4060 Ti for the fresh seeds, no connections and the one-set test, RTX 5000 for the removed neurons, RTX 8000 for the lines taken out, and several cards for the shuffles.
+
+## Files
+- `run.py`, `tables.py`, `fair_control.py`, `make_shuffles.py`: run, tables, touch control, shuffled wirings
+- `main_v16.env`: all settings of version 16, the 42 lines among them; `LINES.md`: the lines as a table; `MODEL.md`: equations, senses, body, selection
+- `start63.npz`: the saved brain, 32 parameter sets of which the eight best are used; `start49b.npz`: the sets its selection started from
+- `brain.py`, `rb/`: network, body, plate; `innate/`: hand-made lines, tests and measures; `wavetest.py`: the body-wave test
+- `build.py`: the selection program. It also needs `rakowski.csv`, the table of removal results of Rakowski et al. 2013 (not included)
+- `inputs/`: scripts that make the input files; `results/`: one JSON file an experiment, one entry a run
+
+The code still holds older, rule-based versions of the abilities. In version 16 they are all switched off (`OFF` in `main_v16.env`); forcing every old switch off changes none of 1,510 numbers.
+
+## Not here
+The recordings, the comparison with the brain atlas (it needs the atlas data) and the tuning runs. Several hundred settings were tried on seeds 7001 and 7002 and, for the last changes, on 7011 to 7016; the fresh seeds 7101 to 7120 were not used for tuning.
