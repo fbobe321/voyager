@@ -1,0 +1,162 @@
+[
+ {
+  "number": "01",
+  "kind": "speed",
+  "name": "Speed",
+  "title": "How fast is a digital worm?",
+  "first_line": "A simulated C. elegans worm crawls across a millimeter grid at real speed.",
+  "recording": "bare plate"
+ },
+ {
+  "number": "02",
+  "kind": "straight",
+  "name": "Straight course",
+  "title": "Where is this digital worm going?",
+  "first_line": "A simulated C. elegans worm swings from side to side and still gets somewhere, about as directly as real worms do.",
+  "recording": "bare plate, and its crowd file"
+ },
+ {
+  "number": "03",
+  "kind": "backup",
+  "name": "Back-up",
+  "title": "Nothing touched it. Watch this digital worm back up",
+  "first_line": "A simulated C. elegans worm stops and backs up on its own.",
+  "recording": "bare plate"
+ },
+ {
+  "number": "04",
+  "kind": "turn",
+  "name": "Turn",
+  "title": "A digital worm backs up, turns and heads back",
+  "first_line": "A simulated C. elegans worm backs up and leaves in a new direction.",
+  "recording": "bare plate"
+ },
+ {
+  "number": "05",
+  "kind": "nose",
+  "name": "Nose touch",
+  "title": "We touched a digital worm’s nose",
+  "first_line": "A simulated C. elegans worm backs away from a touch, seen in slow motion through its nerve cells.",
+  "recording": "nose"
+ },
+ {
+  "number": "06",
+  "kind": "tap",
+  "name": "Tap",
+  "title": "We tapped a digital worm. Watch its neurons",
+  "first_line": "A simulated C. elegans worm feels a tap on its plate and backs away.",
+  "recording": "tap"
+ },
+ {
+  "number": "07",
+  "kind": "repel",
+  "name": "Harmful chemical",
+  "title": "One bad drop, and this digital worm backs away",
+  "first_line": "A simulated C. elegans worm meets a harmful drop at its nose.",
+  "recording": "repel"
+ },
+ {
+  "number": "08",
+  "kind": "light",
+  "name": "Light",
+  "title": "This digital worm hates bright light",
+  "first_line": "A simulated C. elegans worm backs away from harsh light.",
+  "recording": "light"
+ },
+ {
+  "number": "09",
+  "kind": "food",
+  "name": "Food by smell",
+  "title": "How do digital worms find food by smell?",
+  "first_line": "48 simulated C. elegans worms look for food, with smell and without it.",
+  "recording": "hungry food crowds, and the film for the end card"
+ },
+ {
+  "number": "10",
+  "kind": "slow",
+  "name": "Slowing",
+  "title": "Watch a digital worm slow down for food",
+  "first_line": "A simulated C. elegans worm reaches food and slows down.",
+  "recording": "food, worm 2, and its plate map"
+ },
+ {
+  "number": "11",
+  "kind": "eat",
+  "name": "Eating",
+  "title": "Inside a digital worm’s throat while it eats",
+  "first_line": "A simulated C. elegans worm pumps its throat on food.",
+  "recording": "food, worm 2, and its plate map"
+ },
+ {
+  "number": "12",
+  "kind": "search",
+  "name": "Search after food",
+  "title": "It lost its food. Watch this digital worm search",
+  "first_line": "A simulated C. elegans worm leaves food and backs up more often.",
+  "recording": "food, worm 2, and its plate map"
+ },
+ {
+  "number": "13",
+  "kind": "poop",
+  "name": "Defecation",
+  "title": "Yes, even a digital worm has to go",
+  "first_line": "A simulated C. elegans worm goes every 47 seconds. Code times that signal, because the model has no gut.",
+  "recording": "bare plate"
+ },
+ {
+  "number": "14",
+  "kind": "salt",
+  "name": "Salt",
+  "title": "48 digital worms, one craving: salt",
+  "first_line": "48 simulated C. elegans worms look for salt, with that sense on and off.",
+  "recording": "salt and warmth crowds, and the hungry food film for the end card"
+ },
+ {
+  "number": "15",
+  "kind": "warm",
+  "name": "Temperature",
+  "title": "48 digital worms look for a cooler spot",
+  "first_line": "48 simulated C. elegans worms drift toward the cooler side of their plates.",
+  "recording": "salt and warmth crowds, and the hungry food film for the end card"
+ },
+ {
+  "number": "16",
+  "kind": "co2",
+  "name": "Carbon dioxide",
+  "title": "48 digital worms run from CO2",
+  "first_line": "48 simulated C. elegans worms move away from carbon dioxide.",
+  "recording": "CO2 crowds, and the film for the end card"
+ },
+ {
+  "number": "17",
+  "kind": "scent",
+  "name": "Scent of other worms",
+  "title": "These digital worms want to be alone",
+  "first_line": "48 simulated C. elegans worms leave places that smell of other worms.",
+  "recording": "scent crowds, and the film for the end card"
+ },
+ {
+  "number": "18",
+  "kind": "cells",
+  "name": "The 302 cells",
+  "title": "All 302 neurons of a digital worm",
+  "first_line": "Every neuron of a simulated C. elegans worm, turning in 3D while it moves.",
+  "recording": "bare plate"
+ },
+ {
+  "number": "19",
+  "kind": "holo",
+  "name": "The 3D hologram tour",
+  "title": "A 3D tour inside a digital worm’s nervous system",
+  "first_line": "The 302 nerve cells of a simulated C. elegans worm light up in 3D while it moves.",
+  "recording": "nose"
+ },
+ {
+  "number": "Extra 1",
+  "kind": "score",
+  "name": "The honest scorecard",
+  "title": "A digital worm’s honest scorecard: 17 abilities, 20 test runs",
+  "first_line": "How often each ability of a simulated C. elegans worm worked, misses included.",
+  "recording": "bare plate for the end card. The dots come from the 20 test runs of version 16"
+ }
+]
