@@ -6,10 +6,10 @@ A network of all 302 neurons of the adult hermaphrodite, wired from the publishe
 
 ## What it does
 Twenty fresh seeds, strict marks that we set ourselves:
-- **17 abilities pass on average.** 15 hold on 17 or more of 20 seeds. Two are unsteady: search after food (14 of 20) and nose touch (12 of 20). 6 of 20 seeds pass all 17 at once.
+- **Averaged over the 20 seeds, the measurements meet the marks of 17 abilities.** A single seed meets 16 of the 17 on average (16.05; 15 to 17). 15 abilities hold on 17 or more of the 20 seeds. Two are unsteady: search after food (14 of 20) and nose touch (12 of 20). 6 of 20 seeds pass all 17 at once.
 - **With every connection between neurons at zero, 10 of the 17 still pass** on the added lines and the body alone. Back-up, turn, food by smell, scent of other worms and speed need the connections. Slowing and nose touch are mixed.
 - **Shuffled wirings do worse than none** on the touch answers.
-- **One parameter set alone does not hold up:** the best set by its own selection score, without differences between worms, passes 12.6 of 17 on average against 16.0. Version 16 rotates eight closely related sets.
+- **One parameter set alone does not hold up:** the best set by its own selection score, without differences between worms, meets 12.6 of the 17 a seed (mean of five seeds) against 16.0 for version 16. Version 16 rotates eight closely related sets.
 
 ## What it does not do
 - **Not claimed:** body touch (the tail answer is too weak, 7 of 20 seeds), rest when full, and body sense (fails on both seeds tested).
