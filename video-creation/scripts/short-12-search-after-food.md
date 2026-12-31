@@ -11,7 +11,7 @@ Length 29.0 seconds.
 ## Voice
 
 - 0:00.2  This simulated worm was on food. Now it leaves.
-- 0:04.6  The food cells go quiet, the back-up cells stay on, and it backs up again and again.
+- 0:04.6  The food cells go quiet, but the back-up cells stay on. It crept backward for most of its meal, and it keeps going.
 - 0:12.2  Here are the next three minutes from above. Orange is backward.
 - 0:17.2  Worms that just left food back up almost five times a minute. Worms that never found any, about three.
 - 0:23.8  It met our mark in fourteen of twenty test runs. We are still working on this one.
@@ -25,7 +25,7 @@ Length 29.0 seconds.
 - 0:00.0 to 0:12.0  Cell shapes: OpenWorm. The layout is for display.
 - 0:00.0 to 0:12.0  Food cells
 - 0:00.0 to 0:12.0  Back-up cells
-- 0:05.0 to 0:12.0  And it keeps backing up.
+- 0:05.0 to 0:12.0  And it keeps creeping backward.
 - 0:12.5 to 0:17.0  Simulated worm, the next 3 minutes
 - 0:12.5 to 0:17.0  Back and forth, as if looking for it.
 - 0:12.5 to 0:17.0  left food here
@@ -44,7 +44,7 @@ Times are minutes and seconds. Text that changes with the numbers, like a runnin
 ## Description
 
 ```
-A simulated C. elegans worm leaves food and backs up more often.
+Simulated C. elegans worms back up more often after they leave food.
 
 This is a computer simulation with adult wiring and learning off. Some connections between its cells were added by hand.
 

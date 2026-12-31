@@ -92,7 +92,7 @@
   "kind": "search",
   "name": "Search after food",
   "title": "It lost its food. Watch this digital worm search",
-  "first_line": "A simulated C. elegans worm leaves food and backs up more often.",
+  "first_line": "Simulated C. elegans worms back up more often after they leave food.",
   "recording": "food, worm 2, and its plate map"
  },
  {

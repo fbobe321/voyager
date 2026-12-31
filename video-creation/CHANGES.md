@@ -11,5 +11,6 @@
 - **3D hologram tour, first version:** a flight through the nerve cells. Kept in `code/older-versions`.
 - **3D hologram tour, second version:** the nervous system turns slowly, with the worm small in the corner. At 2x and 3x the signals pass too fast to follow, so a nose touch is shown at 10 times slower.
 - **Long video 1:** the first version explained each ability in a sentence or two. The second one stops time, moves in on one group of cells, says what they do, and goes on to the next.
+- **Search after food, corrected:** the first version said that the filmed worm "backs up again and again" after it leaves food. That was wrong. The recording shows one long back-up, from about 166 to 505 seconds: the worm creeps backward for most of its meal and for more than a minute after it. The voice, the caption and the description now say so. The counts over 20 test runs were right and stay the same. The older wording is not kept in the scripts folder.
 
 Two marks to know when reading the numbers: the passing marks are our own, and each success rate is over the same 20 test runs.

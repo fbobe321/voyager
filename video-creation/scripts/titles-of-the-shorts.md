@@ -24,7 +24,7 @@ Cell shapes: Virtual Worm project, OpenWorm.
 | Short 09. Food by smell | How do digital worms find food by smell? | 48 simulated C. elegans worms look for food, with smell and without it. | yes |
 | Short 10. Slowing | Watch a digital worm slow down for food | A simulated C. elegans worm reaches food and slows down. | yes |
 | Short 11. Eating | Inside a digital worm’s throat while it eats | A simulated C. elegans worm pumps its throat on food. | yes |
-| Short 12. Search after food | It lost its food. Watch this digital worm search | A simulated C. elegans worm leaves food and backs up more often. | yes |
+| Short 12. Search after food | It lost its food. Watch this digital worm search | Simulated C. elegans worms back up more often after they leave food. | yes |
 | Short 13. Defecation | Yes, even a digital worm has to go | A simulated C. elegans worm goes every 47 seconds. Code times that signal, because the model has no gut. | yes |
 | Short 14. Salt | 48 digital worms, one craving: salt | 48 simulated C. elegans worms look for salt, with that sense on and off. | yes |
 | Short 15. Temperature | 48 digital worms look for a cooler spot | 48 simulated C. elegans worms drift toward the cooler side of their plates. | yes |
