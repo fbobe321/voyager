@@ -187,7 +187,7 @@ if KIND=='eat':
     S0=133.; TH=[i for i,n in enumerate(R.names) if n[:2] in('M1','M2','M3','M4','M5','MC','MI','I1','I2','I3','I4','I5','I6') or n[:3]=='NSM']; KEY=G('MC,M3,M4')
     def s1(c,t,d):
         s=S0+t; A=scene(c,t,s,430,-330); shade(c,860,960); top(c); text(c,PICK,CX,248,27,color=(170,184,206),align='c',w='Medium')
-        c.save(); c.clipRect(skia.Rect(0,900,W,1330)); ro=.3*math.sin(t*.35); S=NV.draw(skia.Surface(8,8).getCanvas(),A,ro,0,0,5.2,focus=-285,hi=set(TH)); mx,my=np.mean([S[k] for k in KEY],axis=0)[:2]; S=NV.draw(c,A,ro,CX-float(mx),1125-float(my),5.2,focus=-285,hi=set(TH))
+        c.save(); c.clipRect(skia.Rect(0,900,W,1330)); ro=.3*math.sin(t*.35); S=NV._paths(ro)[2]*5.2+np.array([285*5.2,0.]); mx,my=np.mean([S[k] for k in KEY],axis=0)[:2]; S=NV.draw(c,A,ro,CX-float(mx),1125-float(my),5.2,focus=-285,hi=set(TH))
         for n,lx,ly in(('MCL',250,1010),('M3L',830,1010),('M4',900,1312)): p=S[R.ix[n]]; c.drawLine(lx,ly-12+(14 if ly<1100 else -14),float(p[0]),float(p[1]),P(WHITE,.5,2)); text(c,n.rstrip('L'),lx,ly,34,align='c')
         c.restore(); text(c,'Nerve cells of the throat, close up. Gold = active now',CX,1372,30,color=(210,218,232),a=.95,align='c',w='Medium'); text(c,'Cell shapes: OpenWorm. The layout is for display.',CX,1408,23,color=(170,184,206),a=.85,align='c',w='Medium')
         lanes(c,s,S0,d,[('Throat cells',R.cells[:,KEY].mean(1),GOLD),('Pumping',PUMP,ORANGE)],y=1425); cap(c,'Its throat pumps slowly.',1-fade(t,4.4,99,.25)); cap(c,'On food, it pumps hard.',fade(t,4.7,d+1,.25))

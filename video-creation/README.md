@@ -42,6 +42,11 @@ Run these from the `code` folder.
 | The 3D hologram tour, upright | `HV=1080x1920 python3 hologram.py out.mp4` |
 | One part of long video 1 | `python3 long1.py nose parts/nose.mp4` |
 | Long video 1 put together | `python3 assemble.py parts out.mp4` |
+| Start here (the explainer) | `python3 long1.py start parts/start.mp4`, then `python3 assemble.py parts out.mp4 start` |
+| What we're doing and why | `python3 long1.py why parts/why.mp4`, then `python3 assemble.py parts out.mp4 why outro` |
+| Long video 2, the ten minutes | `python3 long1.py ten parts/ten.mp4` |
+| One story of long video 3 | `python3 walkthrough.py nose parts/nose.mp4` (nose, turn, smell, added, end) |
+| Long video 3 put together | `python3 assemble.py parts out.mp4 open title nose turn3 smell plate added end outro` |
 
 The names for Shorts are speed, straight, backup, turn, nose, tap, repel (harmful chemical), light, food, slow, eat, search, poop (defecation), salt, warm, co2, scent, cells and score. Each page in `scripts` gives the exact line.
 

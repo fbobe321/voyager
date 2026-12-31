@@ -40,7 +40,7 @@ The 3D hologram tour, 38 seconds. Then the title.
 | Before | The whole worm on its plate | This worm is hungry, and food is somewhere on its plate. It can not see it. |
 | 53.3 s | AWC | This is A W C, a smell cell. It does not say where the food is. It reacts when the smell changes. |
 | 0.7 s later | AVA | When it fires, a back-up becomes more likely. So the worm stops, backs up and tries another way. |
-| Sped up 30 times | The plate from above | Do that again and again, over many minutes, and it brings the worm to food. |
+| Sped up 12 times | The plate from above | Do that again and again, and it brings the worm to food. This one took about two minutes. We picked it because it finds food, as twenty-nine of forty-eight did. |
 
 ## What we added
 

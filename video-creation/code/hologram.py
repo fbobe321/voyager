@@ -1,7 +1,7 @@
 """The 3D hologram tour: all 302 nerve cells turning slowly as the main picture, the worm itself small in the corner, both from one recorded nose touch.
 Cell shapes: Virtual Worm atlas, bent onto the recorded body. Every glow is a recorded level; it reaches the far ends of a cell a moment later, for display.
 usage: python3 hologram.py OUT.mp4 | python3 hologram.py OUT stills 1,2,3
-settings: HV=1080x1920 upright, TE length in seconds, A0 first view angle, SPIN degrees a second, CUTS [[film second, seconds from the touch, speed],...]"""
+settings: HV=1080x1920 upright, TE length in seconds, A0 first view angle, SPIN degrees a second, CUTS [[film second, seconds from the touch, speed],...], OPENING=1 leaves out the closing lines (it then opens long video 3)"""
 import sys,os,subprocess,math,json,hashlib,numpy as np,cv2,skia
 OUT=sys.argv[1]; WH=os.environ.get('HV','1920x1080'); os.environ['WV']=WH
 from multiprocessing import Pool
@@ -149,7 +149,7 @@ def frame(n):
             if TALL: [text(c,q_,W/2,300+k*70,58,a=a,align='c',w='Bold') for k,q_ in enumerate(wrap(l,58,920,'Bold'))]
             else: text(c,l,W/2,H-58,42,a=a,align='c')
     e=float(ease((t-(T_END-4.6))/.8)); g_=1-e
-    if e>0:
+    if e>0 and 'OPENING' not in os.environ:
         if TALL: text(c,'Drawn from its own recorded activity.',W/2,320,44,a=e,align='c',w='Bold'); text(c,'github.com/fbobe321/voyager',W/2,390,46,color=TEAL,a=e,align='c',w='Bold')
         else: text(c,'Drawn from its own recorded activity.',W/2,H-98,36,a=e,align='c',w='Medium'); text(c,'github.com/fbobe321/voyager',W/2,H-50,40,color=TEAL,a=e,align='c',w='Bold')
     text(c,'Cell shapes: OpenWorm. Light runs along each cell for display.',48 if not TALL else W/2,H-20 if not TALL else 1640,18 if not TALL else 23,color=(150,170,195),a=.75*fi,align='l' if not TALL else 'c',w='Medium')
@@ -179,6 +179,6 @@ if __name__=='__main__':
         import time
         for s_ in sys.argv[3].split(','): t0=time.time(); skia.Image.fromarray(frame(int(float(s_)*FPS)),skia.kRGBA_8888_ColorType).save(f'{OUT}_{s_}.png'); print(s_,round(S[int(float(s_)*FPS)]-E0,3),round(time.time()-t0,2),'s')
     else:
-        sound(OUT+'.wav',T_END,VOICE,[c[0] for c in CUTS[1:]]); KN=24; e=np.linspace(0,NF,KN+1).astype(int)
+        json.dump(dict(len=NF/FPS,vo=[(o,hashlib.md5(('L.95'+l).encode()).hexdigest()[:12]+'.wav',l) for o,l in VOICE],hits=[c[0] for c in CUTS[1:]]),open(OUT+'.json','w')); sound(OUT+'.wav',T_END,VOICE,[c[0] for c in CUTS[1:]]); KN=24; e=np.linspace(0,NF,KN+1).astype(int)
         with Pool(4) as pl: fs=pl.map(part,[(k,e[k],e[k+1]) for k in range(KN)],chunksize=1)
         open(OUT+'.txt','w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in fs)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',OUT+'.txt','-i',OUT+'.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-af','loudnorm=I=-15:TP=-1.5:LRA=11','-movflags','+faststart',OUT],check=True); [os.remove(f) for f in fs+[OUT+'.txt']]

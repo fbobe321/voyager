@@ -25,7 +25,7 @@ def shade(c,y0,y1,a=.94): c.drawRect(skia.Rect(0,y0,W,H),skia.Paint(Shader=skia.
 def cred(c,a): text(c,'All 302 nerve cells. Gold = active now',48,968,24,color=LITE,a=.9*a,w='Medium'); text(c,'Cell shapes: OpenWorm. Layout for display.',W-48,968,20,color=SUB,a=.8*a,align='r',w='Medium')
 def trace(c,R,rows,s,S0,span,a,x=1430,y=140,w=440,mark=None,ml=''):
     """recorded activity of named cells from S0 on"""
-    h=64+len(rows)*92; panel(c,x,y,w,h,a); text(c,'Recorded activity',x+22,y+40,24,a=a); i=(R.t>=S0)&(R.t<=s); x0,ww=x+118,w-146
+    h=64+len(rows)*92; panel(c,x,y,w,h,a); text(c,'Recorded activity',x+22,y+40,24,a=a); i=(R.t>=S0)&(R.t<=max(s,S0+.03)); x0,ww=x+118,w-146
     for k,(l,cc,C) in enumerate(rows):
         b=y+64+k*92+72; text(c,l,x0-14,b-16,25,a=a,align='r'); c.drawLine(x0,b,x0+ww,b,P(GRAY,.4*a,1)); v=np.convolve(np.pad(R.cells[i][:,cc].mean(1),4,'edge'),np.ones(9)/9,'valid'); X=x0+(R.t[i]-S0)/span*ww
         if len(v)>2: p=skia.Path(); p.moveTo(x0,b); [p.lineTo(float(X[m]),float(b-v[m]*60)) for m in range(len(v))]; p.lineTo(float(X[-1]),b); p.close(); c.drawPath(p,P(C,.6*a))
@@ -60,7 +60,7 @@ def walk(R,E,FF,steps,go,rows,ml,after=3.4,tail_=3.,extra=None,lead=.12):
         else: q=float(ease(t/1.1)); fo,sc=fo*q,2.1+(sc-2.1)*q
         fo*=1-out; sc=math.exp(math.log(sc)*(1-out)+math.log(2.1)*out)
         if out>0: Plate(R).draw(c,s,600,off=(-190,-160),nv=NV,act=A,a=a*out,scale_bar=False,mark=False,trail=6); (extra and extra(c,s,cam,600,a*out)); shade(c,640,740,.94*out)
-        ro=.22*math.sin(t*.22); foc=[i for i in range(len(steps)) if i<=k]; hi=None if out>.5 else set(np.concatenate([GR[i] for i in foc]).tolist()); lift=1-out; S=NV.draw(skia.Surface(8,8).getCanvas(),A,ro,0,0,sc,focus=fo); yy=float(np.mean([S[i][1] for i in GR[k]])); yp=float(np.mean([S[i][1] for i in GR[k-1]])) if k else yy; yy=yp*(1-w)+yy*w if k else yy
+        ro=.22*math.sin(t*.22); foc=[i for i in range(len(steps)) if i<=k]; hi=None if out>.5 else set(np.concatenate([GR[i] for i in foc]).tolist()); lift=1-out; S=NV._paths(ro)[2]*sc+np.array([-fo*sc,0.]); yy=float(np.mean([S[i][1] for i in GR[k]])); yp=float(np.mean([S[i][1] for i in GR[k-1]])) if k else yy; yy=yp*(1-w)+yy*w if k else yy
         c.save(); c.clipRect(skia.Rect(0,120,1400 if lift>.02 else W,985)); S=NV.draw(c,A,ro,W/2-255*lift,840-(270+yy)*lift,sc,a=a,focus=fo,hi=hi)
         for i in foc:
             if not steps[i][2]: continue
@@ -183,7 +183,7 @@ if PART=='poop':
         cap(c,'Every 47 seconds.',a)
     SC=[(real(R,135.6,[('Even a simulated worm has to go.',0,2.8),('This is the moment.',3.,99)],[('DVB',[R.ix['DVB']],GOLD),('AVL',[R.ix['AVL']],GOLD)],sc=560),7.,[(.4,'Even a simulated worm has to go.'),(3.1,'This is the moment. The cell that lights up is D V B. Its partner A V L comes along more slowly, and the rear of the body squeezes.')]),(tl,7.,[(.3,'It goes every forty-seven seconds. A real worm keeps that beat in its gut. Ours has no gut yet, so code keeps the time.')])]
 SN=dict(food=('food_hungry_','food',['48 hungry worms, each alone on its own plate.','Gold = on food.','The same worms, all smells taken away.'],['Now, food. Here are forty-eight hungry worms, each alone on its own plate. They follow the smell, and gold means they are on food.','These are the same worms with all smells taken away. With smell, they spent twenty-three percent of the last five minutes on food. Without it, eleven.'],''),
- salt=('salt_warmth_','salt',['48 worms, each plate with a salty spot.','Gold = saltier.','The same worms, salt sense switched off.'],['For the last four abilities, one worm is not enough, so here are forty-eight, each on its own plate. They climb toward salt.','With that sense switched off, the same worms never get there.'],'Average salt at the nose'),
+ salt=('salt_warmth_','salt',['48 worms, each plate with a salty spot.','Gold = saltier.','The same worms, salt sense switched off.'],['For the last four abilities, one worm is not enough, so here are forty-eight, each on its own plate. They climb toward salt.','With that sense switched off, the same worms do not climb.'],'Average salt at the nose'),
  warm=('salt_warmth_','temperature',['48 worms, each plate warmer on one side.','Blue = cooler, orange = warmer.','The same worms, temperature sense switched off.'],['Each of these plates is warmer on one side, and the worms drift toward the cooler side.','The effect is small, about a quarter of a degree, but it held in all twenty test runs.'],'Average temperature at the nose, in °C'),
  co2=('co2_','CO2',['48 worms, each plate with a CO2 source.','Orange = more gas.','The same worms, CO2 sense switched off.'],['This time each plate has a source of carbon dioxide, and they move away from it.','Without that sense, they stay in the gas much longer.'],'Average CO2 at the nose'),
  scent=('scent_','scent',['48 worms, each plate smells of other worms.','Orange = stronger scent.','The same worms, that sense switched off.'],['And last, these plates smell of other worms. They leave the scent behind.','Without that sense, they stay near it longer.'],'Average scent at the nose'))
@@ -226,7 +226,7 @@ if PART in SN:
     if S1 is None: x_=dd[0]['nose_levels'].astype(float)[:,0,q_]; S1=float(np.argmax(x_[45:560]-x_[0:515]))
     one=(real(R,S1,[(cc,0,99)],[(cl,R.group(cl),GOLD),('AVA',R.group('AVA'),ORANGE)],sc=430,sp=sp,note='real speed' if sp==1 else f'{sp:.0f} times faster',trail=20*sp),ln,[((.4 if k==0 else .4),l) for k,l in enumerate(vv)])
     SC=[(g1,11.,[(.4,VV[0])]),one,(g2,7.,[(.3,VV[1])])]
-if PART in('slow','eat','search'):
+if PART in('slow','eat','search','plate','ten'):
     FQ=[r_+f'food_worm2_part{k}of3.npz' for k in(1,2,3)]; R=Rec(FQ); NV=Nerves(R.names); G=R.group; SM=np.convolve(R.v,np.ones(20)/20,'same'); pm=np.load(r_+'food_worm2_plate.npz'); LW=np.tanh(2*pm['plate_end' if PART=='search' else 'plate_start'][5].astype(float)); q=np.zeros((128,128,4),np.uint8); q[...,3]=(255*LW).T[::-1]; q[...,:3]=((150,190,120)*(q[...,3:]/255.)).astype(np.uint8); LIMG=skia.Image.fromarray(np.ascontiguousarray(q),skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType)
     def food(c,cam,sc,ox,oy,a): x0,y0=ox-cam[0]*sc,oy-(50-cam[1])*sc; c.drawImageRect(LIMG,skia.Rect(0,0,128,128),skia.Rect(x0,y0,x0+50*sc,y0+50*sc),skia.SamplingOptions(skia.CubicResampler.Mitchell()),skia.Paint(Alphaf=.42*a))
     pick=lambda c,s,t,d,a,cam,sc:text(c,'Picked because it finds food, as 29 of 48 did.',W-48,98,22,color=SUB,a=a,align='r',w='Medium')
@@ -235,11 +235,48 @@ if PART in('slow','eat','search'):
             a=fade(t,0,d,.4); bg(c,(0,0),t+9); head(c,a,None); text(c,note,300,230,32,color=LITE,a=a,w='Medium'); cap(c,capt,a); u=float(ease((t-.4)/1.3))
             for y,(l,v,C) in zip((330,600),rows): text(c,l,300,y,40,a=a); c.drawRoundRect(skia.Rect(300,y+34,300+mx*v*u,y+124),22,22,P(C,.9*a)); text(c,fmt.format(v+1e-6),330+mx*v*u,y+98,58,color=C,a=a*u,w='Bold')
         return f
+if PART=='plate':                        # for long video 3: the whole way to the food, from above
+    def way(c,t,d):
+        a=fade(t,0,d,.4); bg(c,(0,0),t+19); text(c,'Finding food by smell',48,66,40,a=a,w='Bold'); text(c,'Simulated worm, 12 times faster',W-48,62,26,color=LITE,a=.9*a,align='r',w='Medium'); pick(c,0,t,d,a,0,0); j=int(R.t.searchsorted(140)); s=min(140.,t*12); p=R.c[:j:3]; o=(p.min(0)+p.max(0))/2; pt=np.ptp(p,axis=0); z=min(1500/pt[0],700/pt[1]); food(c,o,z,W/2,540,a); X=np.stack([W/2+(p[:,0]-o[0])*z,540-(p[:,1]-o[1])*z],1); n=max(2,int(len(X)*s/140)); sm=SM[:j:3]
+        for k in range(1,n): c.drawLine(*map(float,X[k-1]),*map(float,X[k]),P(ORANGE if sm[k]<-.03 else TEAL,a,5))
+        c.drawCircle(*map(float,X[0]),11,P(WHITE,a)); text(c,'start',float(X[0][0])+22,float(X[0][1])+10,28,a=a); c.drawCircle(*map(float,X[n-1]),24,P(GOLD,.3*a,blur=12)); c.drawCircle(*map(float,X[n-1]),10,P(GOLD,a)); text(c,'forward',W-200,1030,30,color=TEAL,a=a,align='r',w='Bold'); text(c,'backward',W-48,1030,30,color=ORANGE,a=a,align='r',w='Bold'); text(c,f'{int(s)//60}:{int(s)%60:02d}',48,1034,46,color=GOLD,a=a,w='Bold'); cap(c,'Again and again, until it reaches food.',a)
+    SC=[(way,13.5,[(.3,'Do that again and again, and it brings the worm to food. This one took about two minutes. We picked it because it finds food, as twenty-nine of forty-eight did.')])]
+if PART=='ten':                          # long video 2: the whole run, ten minutes, no cuts. (second, caption, seconds on screen, voice line)
+    SAY=[(1.,'One worm, one plate, ten minutes, no cuts.',9,'One simulated worm, one plate, ten minutes, no cuts. We picked this worm because it finds food. In this run, twenty-nine of forty-eight did.'),
+     (14.5,'All 302 of its nerve cells, live.',8,'At the top is the worm. Below it are all three hundred and two of its nerve cells, lit up by what they are doing at that moment.'),
+     (29.8,'A back-up. AVA switched on.',5,'There is a back-up. The cell A V A switched on, and the wave along the body turned around.'),
+     (41.,'It can only smell the food.',8,'It is hungry, and it can not see the food. It has a smell cell, A W C, that reacts when the smell changes.'),
+     (54.6,'The smell changed, and it backed up.',5,'There. A W C fired, and half a second later it backed up.'),
+     (82.,'At the edge of the food.',6,'Its nose is at the edge of the food now, and the cells that feel food are switching on.'),
+     (111.,'Forward and back, again and again.',6,'It goes forward and back here, again and again.'),
+     (141.,'On the food. Its throat pumps hard.',7,'Now it is on the food. Watch its throat. It pumps harder here than anywhere else on the plate.'),
+     (167.,'The back-up cells stay on.',15,'The back-up cells have just switched on again, and this time they stay on. For the next five and a half minutes, this worm creeps backward. We gave it a one-minute memory of food, and on food that memory keeps pushing the back-up cells. We did not plan for this, and we left it in.'),
+     (215.,'One side on, the other side dark.',9,'With A V A on, the forward cells A V B and P V C stay dark. The two sides hold each other down, so once one of them wins, it can last.'),
+     (274.,'No bathroom break while it backs up.',9,'At first, it went every forty-seven seconds. Code keeps that beat, because this worm has no gut. But while the back-up cells are on, the cell that does it, D V B, stays quiet.'),
+     (345.,'A slow stretch. We left it in.',6,'This stretch is slow, and we left it in.'),
+     (436.,'It has left the food.',7,'It has left the food. The cells that feel food go quiet, and its throat slows down.'),
+     (462.,'Still creeping backward.',6,'The back-up cells are still on, so it keeps creeping backward, away from the food.'),
+     (505.5,'The back-up cells let go.',6,'And there they let go. The forward cells are back, and it crawls off.'),
+     (538.,'And DVB fires again.',5,'And there is D V B again, for the first time in six minutes.'),
+     (569.,'302 cells, and 42 connections we added.',29,'That was ten minutes of one simulated nervous system. No scripted moves: three hundred and two simulated nerve cells drive this worm. The real wiring map was not enough by itself, so we added forty-two connections between its cells. The code is in the description.')]
+    PU=np.convolve(np.concatenate([np.load(f)['film_pump'].astype(float) for f in FQ]),np.ones(20)/20,'same'); RW=[('AWC, smell',R.cells[:,G('AWC')].mean(1),GOLD),('CEP, food',R.cells[:,G('CEP')].mean(1),GOLD),('AVB, forward',R.cells[:,G('AVB')].mean(1),TEAL),('AVA, back up',R.cells[:,G('AVA')].mean(1),ORANGE),('DVB',R.cells[:,R.ix['DVB']],WHITE),('Throat',PU,(200,170,255))]; RW=[(l,np.convolve(np.pad(v.astype(float),4,'edge'),np.ones(9)/9,'valid'),C) for l,v,C in RW]; PT=R.c[::20]; PS=SM[::20]; ALLP=Plate(R)
+    def ten(c,t,d):
+        s=min(t,599.9)+.03; a=fade(t,0,d,.8); A=act_(R,s); cam=R.at(R.cam,s); bg(c,cam,t); food(c,cam,430,W/2-190,H/2-170,a); ALLP.draw(c,s,430,off=(-190,-170),nv=NV,act=A,a=a,scale_bar=False,mark=False,trail=25); shade(c,640,740); NV.draw(c,A,.25*math.sin(round(t*4)/4*.12),W/2,840,2.1,a=a); cred(c,a)
+        text(c,'Ten minutes on a plate',48,66,40,a=a,w='Bold'); text(c,f'{int(s)//60}:{int(s)%60:02d}',48,124,46,color=GOLD,a=a,w='Bold'); text(c,'Simulated worm, real speed, no cuts',W-48,62,26,color=LITE,a=.9*a,align='r',w='Medium'); pick(c,s,t,d,a,cam,430); c.drawLine(60,600,60+215,600,P(WHITE,.8*a,3)); text(c,'0.5 mm',60+107,586,22,a=.85*a,align='c',w='Medium')
+        x,y,w,h=48,160,300,300; panel(c,x,y,w,h,a); z=w/26.; o=(PT.min(0)+PT.max(0))/2; q=lambda p:(x+w/2+(p[0]-o[0])*z,y+h/2-(p[1]-o[1])*z); c.save(); c.clipRect(skia.Rect(x,y,x+w,y+h)); food(c,o,z,x+w/2,y+h/2,a); j=int(s*2)
+        for k in range(max(1,j-1200),min(j+1,len(PT))): c.drawLine(*map(float,q(PT[k-1])),*map(float,q(PT[k])),P(ORANGE if PS[k]<-.03 else TEAL,.8*a,2))
+        c.drawCircle(*map(float,q(R.at(R.c,s))),6,P(GOLD,a)); c.restore(); text(c,'its path so far',x+w/2,y+h+30,22,color=LITE,a=.9*a,align='c',w='Medium')
+        x,y,w=1430,130,440; h=60+len(RW)*74; panel(c,x,y,w,h,a); text(c,'Recorded activity, last 30 seconds',x+22,y+40,22,a=a); x0,ww=x+176,w-196; i=(R.t>s-30)&(R.t<=s); tx=R.t[i][::6]
+        for k,(l,v,C) in enumerate(RW):
+            b=y+60+k*74+60; text(c,l,x0-12,b-12,22,a=a,align='r',w='Medium'); c.drawLine(x0,b,x0+ww,b,P(GRAY,.4*a,1)); u=v[i][::6]
+            if len(u)>2: X=x0+(tx-(s-30))/30*ww; p=skia.Path(); p.moveTo(float(X[0]),b); [p.lineTo(float(X[m]),float(b-u[m]*50)) for m in range(len(u))]; p.lineTo(float(X[-1]),b); p.close(); c.drawPath(p,P(C,.6*a))
+        for u,cp,n_,_ in SAY: cap(c,cp,a*fade(t,u-.2,u+n_,.3))
+    SC=[(ten,600.,[(u,l) for u,_,_,l in SAY])]
 if PART=='slow': SC=[(real(R,133.,[('It crawls toward food.',0,3.9),('It reaches food.',4.2,6.9),('And it slows down.',7.2,99)],[('CEP',G('CEP'),GOLD),('AVB',G('AVB'),TEAL)],sc=430,under=food,extra=pick),11.5,[(.4,'This hungry worm is about to reach food. We picked it because it finds some.'),(5.6,'C E P and A D E are the cells that feel food. They switch on, a few seconds later the forward cell A V B goes dark, and the worm nearly stops.')]),(bars2('Three quarters slower on food.','Average speed over 20 test runs, millimeters a second',[('Off food',.193,TEAL),('On food',.045,GOLD)],5600),5.5,[(.2,'Over twenty test runs, it moved about three quarters slower on food than off it.')])]
 if PART=='eat':
     KEY=G('MC,M3,M4'); PU=np.concatenate([np.load(f)['film_pump'].astype(float) for f in FQ])
     def throat(c,t,d):
-        s=139.+min(t,99); A=act_(R,s); a=fade(t,0,d,.4); bg(c,(0,0),t+9); head(c,a); ro=.3*math.sin(t*.35); z=6.6; S=NV.draw(skia.Surface(8,8).getCanvas(),A,ro,0,0,z,focus=-285); mx,my=np.mean([S[k] for k in KEY],axis=0)[:2]; TH=[i for i,n in enumerate(R.names) if n[:2] in('M1','M2','M3','M4','M5','MC','MI','I1','I2','I3','I4','I5','I6') or n[:3]=='NSM']
+        s=139.+min(t,99); A=act_(R,s); a=fade(t,0,d,.4); bg(c,(0,0),t+9); head(c,a); ro=.3*math.sin(t*.35); z=6.6; S=NV._paths(ro)[2]*z+np.array([285*z,0.]); mx,my=np.mean([S[k] for k in KEY],axis=0)[:2]; TH=[i for i,n in enumerate(R.names) if n[:2] in('M1','M2','M3','M4','M5','MC','MI','I1','I2','I3','I4','I5','I6') or n[:3]=='NSM']
         c.save(); c.clipRect(skia.Rect(0,120,1400,985)); S=NV.draw(c,A,ro,760-float(mx),560-float(my),z,a=a,focus=-285,hi=set(TH))
         for n,l,lx,ly in(('MCL','MC',420,240),('M3L','M3',820,240),('M4','M4',1200,240)): q=S[R.ix[n]]; c.drawLine(lx,ly+(14 if ly<500 else -36),float(q[0]),float(q[1]),P(GOLD,.6*a,2)); text(c,l,lx,ly,44,color=GOLD,a=a,align='c',w='Bold')
         c.restore(); panel(c,1430,240,440,330,a); text(c,'How hard the throat pumps',1452,284,24,a=a); g=float(np.interp(s,R.t,PU)); c.drawRoundRect(skia.Rect(1600,320,1700,540),14,14,P(GRAY,.25*a)); c.drawRoundRect(skia.Rect(1600,540-220*g,1700,540),14,14,P(ORANGE,.9*a)); text(c,f'{g:.2f}',1720,540-220*g+16,40,color=ORANGE,a=a,w='Bold'); cap(c,'The throat cells set the pumping.',a)
@@ -249,7 +286,7 @@ if PART=='search':
         a=fade(t,0,d,.4); bg(c,(0,0),t+19); head(c,a,'the next 3 minutes of its path'); i,j=R.t.searchsorted([426,600]); p=R.c[i:j:3]; sm=SM[i:j:3]; o=(p.min(0)+p.max(0))/2; pt=np.ptp(p,axis=0); z=min(1500/pt[0],720/pt[1]); food(c,o,z,W/2,540,a); X=np.stack([W/2+(p[:,0]-o[0])*z,540-(p[:,1]-o[1])*z],1); n=max(2,int(len(X)*float(ease(t/(d*.7)))))
         for k in range(1,n): c.drawLine(*map(float,X[k-1]),*map(float,X[k]),P(ORANGE if sm[k]<-.03 else TEAL,a,6))
         c.drawCircle(*map(float,X[0]),12,P(WHITE,a)); text(c,'left food here',float(X[0][0])+24,float(X[0][1])+10,30,a=a); c.drawCircle(*map(float,X[n-1]),9,P(GOLD,a)); text(c,'forward',W-200,980,30,color=TEAL,a=a,align='r',w='Bold'); text(c,'backward',W-48,980,30,color=ORANGE,a=a,align='r',w='Bold'); cap(c,'Back and forth, as if looking for it.',a)
-    SC=[(real(R,426.4,[('It leaves the food.',0,4.2),('And it keeps backing up.',4.5,99)],[('CEP',G('CEP'),GOLD),('AVA',G('AVA'),ORANGE)],sc=430,under=food,extra=pick),12.,[(.4,'Five minutes later, the same worm leaves its food.'),(4.6,'The cells that felt food go quiet, but the back-up cell A V A stays on. For about a minute, the model remembers that there was food here.')]),(track,6.,[(.2,'So it goes back and forth, as if it is looking for what it lost. Orange is backward.')]),(bars2('More back-ups after losing food.','Back-ups a minute, over 20 test runs',[('Worms that just left food',4.74,ORANGE),('Worms that never found any',3.08,TEAL)],250,'{:.1f}'),6.,[(.2,'Worms that just left food back up almost five times a minute. Worms that never found any, about three. It met our mark in fourteen of twenty test runs, so this is the other one we are still working on.')])]
+    SC=[(real(R,426.4,[('It leaves the food.',0,4.2),('And it keeps creeping backward.',4.5,99)],[('CEP',G('CEP'),GOLD),('AVA',G('AVA'),ORANGE)],sc=430,under=food,extra=pick),12.,[(.4,'Five minutes later, the same worm leaves its food.'),(4.6,'The cells that felt food go quiet, but the back-up cell A V A stays on. It was on for most of the meal, so this worm has been creeping backward, and it keeps going for more than a minute.')]),(track,6.,[(.2,'Then it goes back and forth, as if it is looking for what it lost. Orange is backward.')]),(bars2('More back-ups after losing food.','Back-ups a minute, over 20 test runs',[('Worms that just left food',4.74,ORANGE),('Worms that never found any',3.08,TEAL)],250,'{:.1f}'),6.,[(.2,'Worms that just left food back up almost five times a minute. Worms that never found any, about three. It met our mark in fourteen of twenty test runs, so this is the other one we are still working on.')])]
 CH=dict(ch1=('Moving','Speed, course, back-ups and turns'),ch2=('Touch and danger','A touch, a tap, a chemical and light'),ch3=('Food','Finding it, eating it, losing it'),ch4=('Sensing its world','Salt, warmth, gas and other worms'))
 def ribbon(c,t,a,y0=640,n=420):          # points of light that gather into a ribbon, our own drawing
     g=np.random.default_rng(11); u=g.random((n,4)); q=float(ease(t/3.2))
@@ -270,7 +307,7 @@ if PART=='open':
     a1=max(6.2,say(L1)+.5); a2=max(6.,say(L2)+.8)
     SC=[(clip(R,E0-1.4,620,'302 simulated nerve cells'),a1/2,[(.2,L1)]),(clip(B,129.2,520,'No scripted moves'),a1/2,[]),(clip(RP,RP.ev[5][0]-.6,600,'17 tests'),a2/2,[(.1,L2)]),(clip(FD,135.4,480,'And a look inside'),a2/2,[])]
 if PART=='title':
-    def ttl(c,t,d): a=fade(t,-1,d,.7); bg(c,(t*4,0),t); ribbon(c,t,a); b=fade(t,1.6,d,.9); text(c,'One worm, 17 abilities',W/2,430,104,a=b,align='c',w='Medium',disp=True); text(c,'VOYAGER NEUROSCIENCE',W/2,510,34,color=SUB,a=b,align='c',w='Medium')
+    def ttl(c,t,d): a=fade(t,-1,d,.7); bg(c,(t*4,0),t); ribbon(c,t,a); b=fade(t,1.6,d,.9); text(c,os.environ.get('TITLE','One worm, 17 abilities'),W/2,430,104,a=b,align='c',w='Medium',disp=True); text(c,'VOYAGER NEUROSCIENCE',W/2,510,34,color=SUB,a=b,align='c',w='Medium')
     SC=[(ttl,6.,[])]
 if PART=='close':
     B=Rec(BARE); LL=['That is all seventeen. No scripted moves: three hundred and two simulated nerve cells drive this worm.','The real wiring map was not enough by itself, so we added forty-two connections between its cells. They carry seventy-nine to ninety-five percent of the drive to the cells that choose forward or backward.','Fifteen abilities are steady, and two we are still working on. Next, we want it to rest when it is full, and to learn.','The code is open, and the link is in the description.']; CC=['No scripted moves: 302 simulated nerve cells.','We added 42 connections between its cells.','15 are steady. 2 are still in the works.','github.com/fbobe321/voyager']
@@ -282,6 +319,7 @@ if PART=='close':
 if PART=='outro':
     def out_(c,t,d): a=fade(t,0,d,.8); bg(c,(t*2,0),t); ribbon(c,t+4,a*.8,900); text(c,'Thanks for watching',150,330,72,a=a,w='Medium',disp=True); text(c,'The code',150,440,34,color=SUB,a=a,w='Medium'); text(c,'github.com/fbobe321/voyager',150,492,46,color=TEAL,a=a,w='Bold'); text(c,'The project',150,580,34,color=SUB,a=a,w='Medium'); text(c,'fbobe321.github.io/voyager',150,632,46,color=TEAL,a=a,w='Bold')
     SC=[(out_,20.,[])]
+if PART in('start','why'): exec(open(os.path.dirname(os.path.abspath(__file__))+'/explain.py').read())    # the two explainer videos
 HITS=globals().get('HITS',[])
 VO=[]; T0=0.; out=[]
 for f,b,L in SC:

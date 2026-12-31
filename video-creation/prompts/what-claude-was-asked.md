@@ -8,6 +8,8 @@ Claude wrote the code, the scripts and the words in these videos. This is the br
 - Add videos about the work itself, with the misses left in.
 - Add a 3D hologram tour: the nervous system turns slowly as the main picture, the worm moves in a small picture in the corner, and the speed is written at the bottom.
 - In the long videos, explain a signal like an investigation: freeze the moment, zoom in on one group of cells, say what it does, move to the next, then play it at full speed.
+- Make thirty more Shorts, one for each day, with no repeats: a new story and a new picture every time.
+- Control the flow of the channel: make two explainers to pin, one on what the worm is and one on what we are doing and why, and point the other videos to them.
 
 **The rules**
 - Every glow is a recorded value from the simulation. Nothing is acted out or filled in.
