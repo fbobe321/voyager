@@ -12,7 +12,7 @@ contact attempted; drafts remain drafts.
 > and author queries), UNC CDR, the Hige and Ruta lab sites, and Google Dataset Search found **no
 > raw/source deposit for either paper**. The prior audit's conclusion is **confirmed, not
 > inherited** — with two new, materially useful facts: (1) the **Handler Lead Contact is named**
-> (Vanessa Ruta, ruta@rockefeller.edu — resolves a README gap), and (2) the **Hige lab now
+> (Vanessa Ruta, [address removed] — resolves a README gap), and (2) the **Hige lab now
 > publishes per-figure raw data on Zenodo for a *newer* paper**, so a direct request to Hige for
 > Davidson 2023 has a demonstrated-willing recipient.
 
@@ -76,13 +76,13 @@ Data/Code statement (prior-audit verbatim; wording not independently re-confirma
 exact Resource-Availability sentence sits past the free HTML section, but the two load-bearing
 facts below are confirmed): *"Customized MATLAB and Python scripts, C software, CAD files, and data
 in this paper are available upon request to the Lead Contact."*
-**Lead Contact — RESOLVED:** **Vanessa Ruta** (ruta@rockefeller.edu), The Rockefeller University —
+**Lead Contact — RESOLVED:** **Vanessa Ruta** ([address removed]), The Rockefeller University —
 confirmed verbatim from the STAR Methods "Contact for Reagent and Resource Sharing" via PMC9012144.
 
 ### Per-channel search record
 | Channel | URL / API | Result | Date |
 |---|---|---|---|
-| PMC (NIH author ms) | pmc.ncbi.nlm.nih.gov/articles/PMC9012144 | Free HTML (NIHMS1739428); Lead Contact = **Vanessa Ruta (ruta@rockefeller.edu)**; no repository/accession in the visible text | 2026-11-13 |
+| PMC (NIH author ms) | pmc.ncbi.nlm.nih.gov/articles/PMC9012144 | Free HTML (NIHMS1739428); Lead Contact = **Vanessa Ruta ([address removed])**; no repository/accession in the visible text | 2026-11-13 |
 | Public supplementary | BioStudies S-EPMC9012144 file list | **8 supplemental figure PDFs + 3 .mov videos only** (NIHMS supplement) — **no source-data tables, no raw timing/delay curves** | 2026-11-13 |
 | EuropePMC dataLinks | REST PMC9012144/datalinks | Categories: Nucleotide Sequences, RRID, Altmetric, **BioStudies (= the paper's own supplemental PDFs/videos auto-import)**, FlyBase — **no** independent data deposit | 2026-11-13 |
 | EuropePMC fullTextXML | REST PMC9012144/fullTextXML | **404** (paywalled; not open full text) | 2026-11-13 |

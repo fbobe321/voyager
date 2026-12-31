@@ -21,7 +21,7 @@ paper:
   pmcid: "PMC8956283"
   biorxiv_preprint: "10.1101/2021.06.08.447536 (2021)"
   year: 2022
-  corresponding_author: "Seth M. Tomchik <seth-tomchik@uiowa.edu> (Univ. of Iowa; work done partly at Scripps-FL)"
+  corresponding_author: "Seth M. Tomchik <[address removed]> (Univ. of Iowa; work done partly at Scripps-FL)"
   article_license: "CC-BY-4.0 (eLife VoR -- figures/text reusable; raw data is a SEPARATE, unpublished deposit)"
 
 advertised_deposit:
@@ -168,7 +168,7 @@ missing_measurements_for_obri:
   availability_of_the_above: "NONE public. Only figure-level compartment means +/- SEM can be digitized (CC-BY), at summary fidelity -- NOT single recordings."
 
 retrieval_path_if_pursued:
-  - "Email corresponding author S.M. Tomchik (seth-tomchik@uiowa.edu) requesting the Dryad deposit or raw GRAB-ACh traces (letter drafted by discovery agent in docs/correspondence/)."
+  - "Email corresponding author S.M. Tomchik ([address removed]) requesting the Dryad deposit or raw GRAB-ACh traces (letter drafted by discovery agent in docs/correspondence/)."
   - "Contact Dryad curator re: internal id 82163 (why 0 versions -- stuck curation / withdrawn / embargo)."
   - "If granted: raw data must land under gitignored data/raw/stahl2022/ (NEVER committed), with checksums + license recorded here, and only then build projectv/living/stahl_loader.py."
 

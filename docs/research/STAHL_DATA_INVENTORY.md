@@ -83,7 +83,7 @@ fidelity, not single recordings**.
 
 ## Retrieval path (if pursued)
 
-- Email corresponding author **S.M. Tomchik** (`seth-tomchik@uiowa.edu`) for the deposit/raw traces (letter in `docs/correspondence/`, owned by the discovery agent).
+- Email corresponding author **S.M. Tomchik** (`[address removed]`) for the deposit/raw traces (letter in `docs/correspondence/`, owned by the discovery agent).
 - Query the **Dryad curator** about internal id **82163** (why 0 versions — stuck curation / withdrawn / embargo).
 - If granted: raw data → gitignored `data/raw/stahl2022/` (**never committed**), record checksums + license, then build `projectv/living/stahl_loader.py`. **Not built now — no data to load.**
 

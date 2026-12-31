@@ -79,7 +79,7 @@
       "license": "CC-BY (per release site)",
       "proof": "CAVE_setup notebook: new user must email admin to create account; token via auth.setup_token; neuroglancer state is middleauth+ (Gmail login)",
       "owner_auth_step": {
-        "1_request_account": "email boulangerweill@fas.harvard.edu for a CAVE account on lichtman_zebrafish_hindbrain @ proofreading.zetta.ai (editing privileges via https://forms.gle/oCB8kjXzkWYQEbYL8)",
+        "1_request_account": "email [address removed] for a CAVE account on lichtman_zebrafish_hindbrain @ proofreading.zetta.ai (editing privileges via https://forms.gle/oCB8kjXzkWYQEbYL8)",
         "2_token": "caveclient.auth.AuthClient(server_address='https://proofreading.zetta.ai').setup_token(make_new=True); auth.save_token(token=..., overwrite=True)",
         "3_verify": "CAVEclient('lichtman_zebrafish_hindbrain', server_address='https://proofreading.zetta.ai').info.get_datastack_info()['synapse_table']"
       }

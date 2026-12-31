@@ -35,7 +35,7 @@ not modeling.**
   (`datastack = lichtman_zebrafish_hindbrain`, `server = https://proofreading.zetta.ai`,
   CloudVolume `graphene://https://data.proofreading.zetta.ai/segmentation/api/v1/lichtman_zebrafish_hindbrain_001`).
   This needs a token **AND an account that an admin creates** — a NEW user must **email
-  `boulangerweill@fas.harvard.edu`** to be provisioned (stronger than MICrONS self-serve Google-token). The
+  `[address removed]`** to be provisioned (stronger than MICrONS self-serve Google-token). The
   Google form (`https://forms.gle/oCB8kjXzkWYQEbYL8`) grants **editing/proofreading** privileges; view-only is
   granted initially. **Recorded as a soft blocker — NOT bypassed.**
 
@@ -46,7 +46,7 @@ not modeling.**
 | **EM↔calcium single-cell identity table** (`functional_id`, functional class, E/I, projection, EM root_ids) | GitHub `jboulanger91/Zebrafish_CLEM` → `all_reconstructed_neurons.csv` (301 rows) | none | CC-BY (repo) | **OPEN — PROVEN** (header+rows read) |
 | **Proofread circuit morphology + CONNECTIVITY** (301 neurons/axons: SWC/OBJ + pre/post synapse CSVs with partner root_ids) | Zenodo 19231045 `traced_axons_neurons.zip` (5.59 GB) | **none (anonymous)** | CC-BY-4.0 | **OPEN — PROVEN** (ZIP64 CD parsed; 1 synapse CSV inflated) |
 | **Reference-brain registration field** (apply/invert ANTs warp between functional stack and EM/Z-Brain space) | Zenodo 19231045 `ANTs_dfield_inverse.nii.gz` (1.75 GB) | none | CC-BY-4.0 | **OPEN — PROVEN** (HTTP 206, gzip magic) |
-| **FULL EM volume: live synapse query (any segment), complete ~62,745-cell segmentation, arbitrary meshes, ongoing proofreading** | CAVE `lichtman_zebrafish_hindbrain` @ `proofreading.zetta.ai` + CloudVolume graphene | **TOKEN + admin-created account** (email `boulangerweill@fas.harvard.edu`; form for editing) | CC-BY (per release site) | **AUTH-GATED — PROVEN gated** (CAVE_setup requires account+token; neuroglancer state is `middleauth+`, Gmail login) |
+| **FULL EM volume: live synapse query (any segment), complete ~62,745-cell segmentation, arbitrary meshes, ongoing proofreading** | CAVE `lichtman_zebrafish_hindbrain` @ `proofreading.zetta.ai` + CloudVolume graphene | **TOKEN + admin-created account** (email `[address removed]`; form for editing) | CC-BY (per release site) | **AUTH-GATED — PROVEN gated** (CAVE_setup requires account+token; neuroglancer state is `middleauth+`, Gmail login) |
 | EM imagery / neuroglancer browsing | `spelunker.cave-explorer.org/#!middleauth+https://global.daf-apis.com/...` | Gmail login (middleauth) | CC-BY | view-gated |
 
 **Net verdict:** the bounded Flagship-B structure→function test on the **released evidence-accumulation circuit**
@@ -135,7 +135,7 @@ biological calcium responses** of hindbrain neurons, beyond strong non-connectom
 
 ## Owner auth step (EXACT — only needed to scale beyond the 301 open neurons)
 Analogous to the MICrONS CAVE-token flow, but requires an **admin-provisioned account first**:
-1. **Email `boulangerweill@fas.harvard.edu`** requesting a CAVE account for the
+1. **Email `[address removed]`** requesting a CAVE account for the
    `lichtman_zebrafish_hindbrain` stack at `https://proofreading.zetta.ai` (state read/query use; cite the
    public release site). For proofreading/editing also submit `https://forms.gle/oCB8kjXzkWYQEbYL8`.
 2. `pip install caveclient cloud-volume navis cloud-files` → in Python:

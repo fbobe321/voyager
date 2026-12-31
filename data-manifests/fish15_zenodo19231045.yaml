@@ -67,7 +67,7 @@ sources:
 auth_gated_NOT_used:
   - component: full EM volume / live synapse query / complete ~62745-cell segmentation
     route: CAVE lichtman_zebrafish_hindbrain @ https://proofreading.zetta.ai
-    credential: CAVE token + admin-created account (email boulangerweill@fas.harvard.edu)
+    credential: CAVE token + admin-created account (email [address removed])
     status: NOT used (bounded test runs entirely on the OPEN 301-neuron circuit)
 
 guardrails:

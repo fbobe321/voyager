@@ -32,7 +32,7 @@ Prior OBRI Fish work, already run and independently reviewed — this assessment
   circuit** (functional ΔF/F + author-assigned `functional_id` + proofread synaptic connectivity + the
   ANTs registration field) is **RUNNABLE_NOW_OPEN** (CC-BY-4.0, Zenodo 19231045); the **whole ~62,745-cell
   volume + live synapse queries are AUTH_GATED** behind an admin-created CAVE account on
-  `lichtman_zebrafish_hindbrain @ proofreading.zetta.ai` (email `boulangerweill@fas.harvard.edu`). Flagged
+  `lichtman_zebrafish_hindbrain @ proofreading.zetta.ai` (email `[address removed]`). Flagged
   up front: **OBSERVATIONAL** (passive visual stimuli, no perturbation) → ceiling is held-out-RESPONSE, not
   causal; synapses are **PREDICTED (size-thresholded), size ≠ functional weight**; calcium ≠ spikes;
   same-animal/same-neuron YES, same-synapse-functional NO.
@@ -217,7 +217,7 @@ specific correlational increment, the pre-registered decisive design is:
   gap → "same-animal measured connectivity adds no held-out-RESPONSE value above the confound" — a clean,
   decision-relevant negative.
 - **Minimal owner access to provide:** (1) **CAVE account + token** on `lichtman_zebrafish_hindbrain @
-  proofreading.zetta.ai` (email `boulangerweill@fas.harvard.edu` via the authors' Google form; ~a few min,
+  proofreading.zetta.ai` (email `[address removed]` via the authors' Google form; ~a few min,
   acceptance-of-terms not a purchase — same pattern as `docs/biological_pivot/OWNER_DATA_UNLOCKS.md`); and
   (2) the **authors' per-ROI ANTs-registered functional coordinates** (or sign-off to spend the budget to
   apply the OPEN `ANTs_dfield_inverse.nii.gz`, 1.75 GB, to settle STEP-0). Nothing requires purchase; all

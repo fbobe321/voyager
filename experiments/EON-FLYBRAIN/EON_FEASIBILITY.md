@@ -95,7 +95,7 @@ large for git). The PyTorch CPU path was the correct smallest reproducible slice
 - **Open issues:** 0. **Open PRs:** 0.
 - **CONTRIBUTING / CLA / code of conduct / PR template:** **none exist.**
 - **Does the project merge outside PRs? — Evidence says NO.**
-  - All **15 commits** in history are by a **single author** (`alexispp95@gmail.com`).
+  - All **15 commits** in history are by a **single author** (`[address removed]`).
     No merge commits, no `#NN` PR references in commit messages.
   - **7 external PRs, 0 merged.** #1 (benchmark CSV fix), #5 (PyTorch firing
     parity), #7 (graph-db connector), #9/#10 (withdrawn), #11/#12 (MLX Apple-GPU

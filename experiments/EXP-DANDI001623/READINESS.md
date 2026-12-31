@@ -78,7 +78,7 @@ So the behaving-causal-whole-brain combination does not co-occur in one animal/r
 ## 7. Recommendation
 
 - **Do NOT download** DANDI:001623 for a causal perturbation experiment. The archived NWBs are raw image volumes; the causal stimulus log, traces, identities, and behavior are not present and not openly hosted elsewhere.
-- If this endpoint is still wanted, the **only** path is a **direct data request to the Kato lab** (Saul.Kato@UCSF.edu / R. Dunn) for the **derived** per-recording products: stim logs (neuron + timing + waveform), extracted identified ΔF/F traces, and behavior — on a common clock. That is an **owner-gated outreach decision (DO-NOT-SEND under current boundaries)**, not a pilot action.
+- If this endpoint is still wanted, the **only** path is a **direct data request to the Kato lab** ([address removed] / R. Dunn) for the **derived** per-recording products: stim logs (neuron + timing + waveform), extracted identified ΔF/F traces, and behavior — on a common clock. That is an **owner-gated outreach decision (DO-NOT-SEND under current boundaries)**, not a pilot action.
 - Log in ORKB as: `DANDI:001623` — **ACCESS-BLOCKED-FOR-ENDPOINT** (open raw images, but causal/derived layers absent from the open deposit); dedup-clean (new subjects, new lab vs held Flavell/Randi deposits); keep for a possible future *raw-imaging* reprocessing track only if the lab's pipeline + stim logs become available.
 
 ### Artifacts (code only; committed)
