@@ -34,6 +34,8 @@ Times are minutes and seconds. Text that changes with the numbers, like a runnin
 ```
 Two simulated worms side by side, one of them without its AVA pair of nerve cells.
 
+How we counted: a long back-up is more than two seconds of the worm's center (the average of its whole body) moving backward faster than 0.03 millimeters a second, measured along the line from its tail to its head. In one six-minute run each, that gives 16 with all cells and 3 without AVA. Measured along the curve of the body instead, with the same speed floor, it is 16 and 7.
+
 New here? Watch “Start here” on this channel first.
 
 This is a computer simulation with adult wiring and learning off. Some connections between its cells were added by hand.
