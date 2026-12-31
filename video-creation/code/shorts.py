@@ -263,6 +263,7 @@ if KIND=='score':
     def s2(c,t,d): bg(c,(0,0),t+7); board(c,1.,1.,['nose touch','search after food'] if t>2.2 else None); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'15 are steady. 2 are not.',fade(t,.05,99,.25))
     def s3(c,t,d): bg(c,(0,0),t+13); board(c,1-fade(t,d-.3,99,.3),1.,None,[q for q in range(20) if 7101+q not in MISS]); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'6 of 20 runs met all 17.',fade(t,.05,99,.25))
     SC=[(s1,6.,[(.2,'We tested this simulated worm twenty times, on seventeen abilities.')]),(s2,6.,[(.2,'Fifteen are steady. Two are not. Nose touch passed twelve times, and search after food fourteen.')]),(s3,4.5,[(.2,'Six of the twenty runs met all seventeen. The average run met sixteen.')]),(endcard(R,146,'What it can\u2019t do yet','Answer a touch on the tail, rest when full, feel its own body, or learn.'),6.,[(.2,'It still can not answer a touch on the tail well, rest when it is full, feel its own body, or learn.')])]
+if KIND[0]=='d' and KIND[1:].isdigit(): exec(open(os.path.dirname(os.path.abspath(__file__))+'/daily.py').read())     # the thirty daily Shorts: d1 to d30
 # voices, then the length of every scene from the voice
 import hashlib,soundfile as sf
 os.makedirs(HOME+'work/voice',exist_ok=True); vf=lambda l:HOME+'work/voice/'+hashlib.md5(l.encode()).hexdigest()[:12]+'.wav'
@@ -287,6 +288,7 @@ def sound():
     for o,f,_ in VO: a=rd(f)[:,0]; i=int(o*SR); m=min(len(a),n-i); vo[i:i+m]+=a[:m]
     env=np.convolve(np.abs(vo),np.ones(SR//5)/(SR//5),'same'); dk=np.convolve(np.clip(env/.03,0,1),np.ones(SR//3)/(SR//3),'same'); x=bed*(.5*(1-.6*dk)*np.minimum(1,np.minimum(tt/.2,(T_END-tt)/1.6)))[:,None]+vo[:,None]
     q=np.arange(int(.9*SR))/SR; hit=np.sin(2*np.pi*(62*q+18*(1-np.exp(-q*18))/18))*np.exp(-q*6.5)+.18*np.sin(2*np.pi*466.16*q)*np.exp(-q*7)
+    if 'SONG' in globals(): x=SONG(n,SR,tt)*(1-.55*dk)[:,None]+vo[:,None]      # this Short brings its own sound
     for o in HITS: i=int(o*SR); m=min(len(hit),n-i); x[i:i+m]+=hit[:m,None]*.4
     sf.write(OUT+'.wav',x/max(1,abs(x).max()/.89),SR)
 def frame(n):

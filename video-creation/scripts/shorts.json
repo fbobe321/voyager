@@ -158,5 +158,230 @@
   "title": "A digital worm’s honest scorecard: 17 abilities, 20 test runs",
   "first_line": "How often each ability of a simulated C. elegans worm worked, misses included.",
   "recording": "bare plate for the end card. The dots come from the 20 test runs of version 16"
+ },
+ {
+  "number": "Day 01",
+  "kind": "d1",
+  "name": "The long nerve cell",
+  "title": "This nerve cell is 4 times longer than the worm",
+  "first_line": "One nerve cell, PVD, has 4.5 millimeters of branches in a worm that is 1 millimeter long.",
+  "recording": "cell shapes, with the bare plate for the worm",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 02",
+  "kind": "d2",
+  "name": "Two cells fight",
+  "title": "Two cells fight over this worm",
+  "first_line": "AVA pulls a simulated C. elegans worm backward, and AVB pulls it forward.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 03",
+  "kind": "d3",
+  "name": "How many are on",
+  "title": "How many of its 302 brain cells are on right now?",
+  "first_line": "Every light is one nerve cell of a simulated C. elegans worm, following it as it moves.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 04",
+  "kind": "d4",
+  "name": "Alarm race",
+  "title": "Race: which alarm is fastest?",
+  "first_line": "A tap, a harmful drop, a nose touch and light race to the cells that make a simulated worm back up.",
+  "recording": "tap, repel, nose and light",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 05",
+  "kind": "d5",
+  "name": "The sound",
+  "title": "What do nerve cells sound like?",
+  "first_line": "Each kind of cell in a simulated C. elegans worm plays one note when it switches on. We chose the notes, and the timing is recorded.",
+  "recording": "food plate, second worm, picked because it finds food",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 06",
+  "kind": "d6",
+  "name": "24 worms",
+  "title": "Where do 24 worms go in 6 minutes?",
+  "first_line": "24 simulated worms with the same brain leave from one point, and every one takes its own way.",
+  "recording": "bare plate, 24 worms",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 07",
+  "kind": "d7",
+  "name": "Two cells off",
+  "title": "We switched off 2 of its 302 cells",
+  "first_line": "Two simulated worms side by side, one of them without its AVA pair of nerve cells.",
+  "recording": "bare plate, and bare plate without AVA",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 08",
+  "kind": "d8",
+  "name": "One second each",
+  "title": "If every nerve cell took one second",
+  "first_line": "Counting this worm’s nerve cells takes 5 minutes. Counting yours takes about 2,700 years.",
+  "recording": "none for the counting, bare plate for the end",
+  "more": "86 billion nerve cells in a human brain: Azevedo et al. 2009.\n\nNew here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 09",
+  "kind": "d9",
+  "name": "Salt twins",
+  "title": "One cell for more salt, its twin for less",
+  "first_line": "ASEL fires when the salt goes up, and ASER fires when it goes down, in a simulated C. elegans worm.",
+  "recording": "salt",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 10",
+  "kind": "d10",
+  "name": "In reverse",
+  "title": "Five and a half minutes in reverse",
+  "first_line": "On its food, this simulated worm went backward for 339 seconds. A memory we added kept pushing it.",
+  "recording": "food plate, second worm, picked because it finds food",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 12",
+  "kind": "d12",
+  "name": "Guess what breaks",
+  "title": "Guess what breaks when we remove these cells",
+  "first_line": "We took cells out of a simulated worm, one kind at a time. Can you guess which ability goes?",
+  "recording": "result tables of version 16, with the bare plate for the end",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 13",
+  "kind": "d13",
+  "name": "Oxygen",
+  "title": "This worm can feel oxygen",
+  "first_line": "Food uses up oxygen on a worm’s plate, and three kinds of cells in our simulated worm respond to it.",
+  "recording": "food plate, second worm, picked because it finds food",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 14",
+  "kind": "d14",
+  "name": "Scrambled wiring",
+  "title": "We scrambled a worm’s wiring",
+  "first_line": "The same simulated worm on a shuffled wiring map. This is one shuffle of the five we tried, with settings tuned for the real map.",
+  "recording": "bare plate, 24 worms, real and scrambled wiring",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 15",
+  "kind": "d15",
+  "name": "Thermometer",
+  "title": "A thermometer made of two nerve cells",
+  "first_line": "The AFD pair of a simulated C. elegans worm fires when it gets warmer by a few hundredths of a degree.",
+  "recording": "food plate, hungry worm",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 16",
+  "kind": "d16",
+  "name": "Nine taps",
+  "title": "We tapped it nine times",
+  "first_line": "A simulated C. elegans worm answers nine taps with nine back-ups. A real worm would get used to them. Ours can’t learn yet.",
+  "recording": "tap",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 17",
+  "kind": "d17",
+  "name": "Feel, decide, move",
+  "title": "Feel, decide, move: a nervous system in 3 colors",
+  "first_line": "The 302 nerve cells of C. elegans, colored by their main job. Many of them do more than one.",
+  "recording": "cell shapes",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 18",
+  "kind": "d18",
+  "name": "The shape of a smell",
+  "title": "What a smell looks like",
+  "first_line": "The smell of food drawn as a hill, with a simulated C. elegans worm climbing it.",
+  "recording": "food plate, second worm, picked because it finds food",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 19",
+  "kind": "d19",
+  "name": "Our 42 out",
+  "title": "We took our 42 connections out",
+  "first_line": "A real wiring map wasn’t enough by itself, so we added 42 connections. This is what happens without them.",
+  "recording": "bare plate, 24 worms, with and without the added connections",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 20",
+  "kind": "d20",
+  "name": "Which way",
+  "title": "Which way will it go?",
+  "first_line": "Every time a simulated C. elegans worm backs up, it can leave in a new direction.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 21",
+  "kind": "d21",
+  "name": "Loops",
+  "title": "Can a worm trip over itself?",
+  "first_line": "The four tightest curls of a simulated C. elegans worm in six minutes.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 22",
+  "kind": "d22",
+  "name": "Never full",
+  "title": "Why this worm never feels full",
+  "first_line": "A simulated C. elegans worm eats and gets less hungry, but stops just short of full.",
+  "recording": "food plate, second worm, picked because it finds food",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 23",
+  "kind": "d23",
+  "name": "The quiet cells",
+  "title": "The nerve cells that never woke up",
+  "first_line": "46 of the 302 nerve cells of a simulated C. elegans worm stayed almost silent for six minutes.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 24",
+  "kind": "d24",
+  "name": "Stripes",
+  "title": "This striped picture is a worm",
+  "first_line": "How to read a worm’s movement at a glance, from the bends of a simulated C. elegans worm.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 26",
+  "kind": "d26",
+  "name": "How small",
+  "title": "How small is this worm?",
+  "first_line": "One zoom out, from a nerve cell to a 1 millimeter worm to its 5 centimeter world.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 30",
+  "kind": "d30",
+  "name": "One simulated cell",
+  "title": "Inside one simulated nerve cell",
+  "first_line": "What the computer works out for each of the 302 nerve cells of a simulated worm, 40 times a second.",
+  "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
  }
 ]

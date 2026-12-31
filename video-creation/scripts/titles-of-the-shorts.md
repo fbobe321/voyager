@@ -33,3 +33,28 @@ Cell shapes: Virtual Worm project, OpenWorm.
 | Short 18. The 302 cells | All 302 neurons of a digital worm | Every neuron of a simulated C. elegans worm, turning in 3D while it moves. | yes |
 | Short 19. The 3D hologram tour | A 3D tour inside a digital worm’s nervous system | The 302 nerve cells of a simulated C. elegans worm light up in 3D while it moves. | yes |
 | Extra 1. The honest scorecard | A digital worm’s honest scorecard: 17 abilities, 20 test runs | How often each ability of a simulated C. elegans worm worked, misses included. | yes |
+| Day 01. The long nerve cell | This nerve cell is 4 times longer than the worm | One nerve cell, PVD, has 4.5 millimeters of branches in a worm that is 1 millimeter long. | yes |
+| Day 02. Two cells fight | Two cells fight over this worm | AVA pulls a simulated C. elegans worm backward, and AVB pulls it forward. | yes |
+| Day 03. How many are on | How many of its 302 brain cells are on right now? | Every light is one nerve cell of a simulated C. elegans worm, following it as it moves. | yes |
+| Day 04. Alarm race | Race: which alarm is fastest? | A tap, a harmful drop, a nose touch and light race to the cells that make a simulated worm back up. | yes |
+| Day 05. The sound | What do nerve cells sound like? | Each kind of cell in a simulated C. elegans worm plays one note when it switches on. We chose the notes, and the timing is recorded. | yes |
+| Day 06. 24 worms | Where do 24 worms go in 6 minutes? | 24 simulated worms with the same brain leave from one point, and every one takes its own way. | yes |
+| Day 07. Two cells off | We switched off 2 of its 302 cells | Two simulated worms side by side, one of them without its AVA pair of nerve cells. | yes |
+| Day 08. One second each | If every nerve cell took one second | Counting this worm’s nerve cells takes 5 minutes. Counting yours takes about 2,700 years. | yes |
+| Day 09. Salt twins | One cell for more salt, its twin for less | ASEL fires when the salt goes up, and ASER fires when it goes down, in a simulated C. elegans worm. | yes |
+| Day 10. In reverse | Five and a half minutes in reverse | On its food, this simulated worm went backward for 339 seconds. A memory we added kept pushing it. | yes |
+| Day 12. Guess what breaks | Guess what breaks when we remove these cells | We took cells out of a simulated worm, one kind at a time. Can you guess which ability goes? | yes |
+| Day 13. Oxygen | This worm can feel oxygen | Food uses up oxygen on a worm’s plate, and three kinds of cells in our simulated worm respond to it. | yes |
+| Day 14. Scrambled wiring | We scrambled a worm’s wiring | The same simulated worm on a shuffled wiring map. This is one shuffle of the five we tried, with settings tuned for the real map. | yes |
+| Day 15. Thermometer | A thermometer made of two nerve cells | The AFD pair of a simulated C. elegans worm fires when it gets warmer by a few hundredths of a degree. | yes |
+| Day 16. Nine taps | We tapped it nine times | A simulated C. elegans worm answers nine taps with nine back-ups. A real worm would get used to them. Ours can’t learn yet. | yes |
+| Day 17. Feel, decide, move | Feel, decide, move: a nervous system in 3 colors | The 302 nerve cells of C. elegans, colored by their main job. Many of them do more than one. | yes |
+| Day 18. The shape of a smell | What a smell looks like | The smell of food drawn as a hill, with a simulated C. elegans worm climbing it. | yes |
+| Day 19. Our 42 out | We took our 42 connections out | A real wiring map wasn’t enough by itself, so we added 42 connections. This is what happens without them. | yes |
+| Day 20. Which way | Which way will it go? | Every time a simulated C. elegans worm backs up, it can leave in a new direction. | yes |
+| Day 21. Loops | Can a worm trip over itself? | The four tightest curls of a simulated C. elegans worm in six minutes. | yes |
+| Day 22. Never full | Why this worm never feels full | A simulated C. elegans worm eats and gets less hungry, but stops just short of full. | yes |
+| Day 23. The quiet cells | The nerve cells that never woke up | 46 of the 302 nerve cells of a simulated C. elegans worm stayed almost silent for six minutes. | yes |
+| Day 24. Stripes | This striped picture is a worm | How to read a worm’s movement at a glance, from the bends of a simulated C. elegans worm. | yes |
+| Day 26. How small | How small is this worm? | One zoom out, from a nerve cell to a 1 millimeter worm to its 5 centimeter world. | yes |
+| Day 30. One simulated cell | Inside one simulated nerve cell | What the computer works out for each of the 302 nerve cells of a simulated worm, 40 times a second. | yes |

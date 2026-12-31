@@ -30,6 +30,12 @@ They are kept as files and not made again here. The simulation that makes them i
 | v16_scent_crowd.npz | 1.2 MB | Scent of other worms, 48 worms |
 | v16_scent_part1of3.npz | 2.9 MB | Scent of other worms (end card) |
 | v16_tap.npz | 3.7 MB | Tap, long video 1 |
+| v16_no_AVA_bare_part1of2.npz | 2.6 MB | Two cells off (day 7): the AVA pair switched off |
+| v16_no_AVA_bare_part2of2.npz | 2.6 MB | same, second half |
+| v16_scrambled_bare_crowd.npz | 0.3 MB | Scrambled wiring (day 14), 24 paths on a shuffled wiring map |
+| v16_scrambled_bare_part1of2.npz | 2.5 MB | film of one worm on the shuffled wiring map, first half. Not used yet |
+| v16_wiring_alone_bare_crowd.npz | 0.3 MB | Our 42 out (day 19), 24 paths without the added connections |
+| v16_wiring_alone_bare_part1of2.npz | 2.6 MB | Our 42 out (day 19), film of one worm, first half |
 
 Checksums (SHA-256):
 
@@ -58,6 +64,12 @@ fde6c5380d2923e0c1f9485e712c6145de32c14330ff39c58bc79ef9c35077ce  v16_scent_comp
 d387b83780438b95b0580236785ea14e1ac8e83ca81cd6e7097030811a0ea371  v16_scent_crowd.npz
 ec27a5aa9a4dfcdf37bf1d6db2ea2f3c649b37df8d49d4e965c853cdcdddd2c6  v16_scent_part1of3.npz
 5359e025605f076e0d825adca20b6456c7c0098c5a4d8673c9d311cc791e8048  v16_tap.npz
+8641eb4ff442be49d5f6c98353d9518d44336911ff8868bfa0d92f81deae8ed3  v16_no_AVA_bare_part1of2.npz
+2c0375b77e291c90fae49b18bc2fef0558bb1c1cee72c6ffa3e1ed061a4c3470  v16_no_AVA_bare_part2of2.npz
+f0cd1ba159bac994cd228efa61740f01ae27406d249458f5e5dbad83572463a6  v16_scrambled_bare_crowd.npz
+8767f38760c949c45cea5d7747343bca043b9b2e16586c60c1d192ccea995561  v16_scrambled_bare_part1of2.npz
+70247d029ac2edd417e3077b1010e877c521f24d8f0a2c512113f21667553a52  v16_wiring_alone_bare_crowd.npz
+faa7884e831b2a53156f987cf9eb046d52014c21c233302ea258656db4890e3f  v16_wiring_alone_bare_part1of2.npz
 ```
 
 Every worm in a food, salt, warmth, gas or scent run has its own plate, with its own patches in their own places. So the crowds are drawn as 48 small plates and never on one shared map.

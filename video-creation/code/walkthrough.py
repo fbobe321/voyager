@@ -36,7 +36,7 @@ ST=dict(
   (7.85,'AVA,AVD','AVA, AVD',BK,'Eight seconds later.','Now we jump ahead to the end. The back-up cells are still on, but only just.'),
   (8.1,'AVB,PVC','AVB, PVC',FW,'The forward cells take over.','A tenth of a second later they have let go, and the forward cells take over at once.')],
   runs=[(1/3,8.1,10.9,'The front swings round.','But the body is still bent, so the front swings off in a new direction. That is how it turns.'),(1.,-1.,13.5,'Again, at full speed.','Here is the whole thing at full speed.')]),
- smell=dict(rec=(FD,None),E=53.2,slow=12,title='Finding food by smell',spin=4.,steps=[
+ smell=dict(rec=(FD,None),E=53.2,slow=12,title='Finding food by smell',spin=4.,fill=[(11.5,'Now time moves again, twelve times slower than real life. Keep an eye on the head, where its smell cells sit.')],steps=[
   (-1.2,'','',WHITE,'Hungry, and looking for food.','This worm is hungry, and food is somewhere on its plate. It can not see it.'),
   (.2,'AWC','AWC',GOLD,'A smell cell answers.','This is A W C, a smell cell. It does not say where the food is. It reacts when the smell changes.'),
   (.8,'AVA','AVA',BK,'A back-up follows.','When it fires, a back-up becomes more likely. And here, half a second later, the back-up cells are on.')],
@@ -52,6 +52,8 @@ if PART in ST:
             if u-prev<1.5: seg.append((T,T+max(.9,(u-prev)*K['slow']),prev,u)); T=seg[-1][1]
             else: seg.append((T,T+1.1,prev,u)); T+=1.1           # a jump ahead: the eight seconds pass in about one
         f,h=say(l); VO.append((T+.15,f,l)); seg.append((T,T+h+.6,u,u)); pts.append((T,T+h+.6,u,cw,nm,C,cp)); T+=h+.6; prev=u
+    for o,l in K.get('fill',[]): VO.append((o,say(l)[0],l))         # a line over a slow stretch with nothing to point at
+    VO.sort(key=lambda v:v[0])
     END=T; RN=[]
     for sp,a,b,cp,l in K['runs']: d=(b-a)/sp; f,h=say(l); VO.append((T+.4,f,l)); d=max(d,h+.9); seg.append((T,T+d,a,a+d*sp)); RN.append((T,T+d,sp,cp)); T+=d
 if PART in('added','end'):

@@ -20,4 +20,11 @@
 - **Long video 1, finished:** 12 minutes 38 seconds. One line was corrected at the last check: with the salt sense switched off, the worms "do not climb" as a group. It had said that they "never get there", but two of the 48 do end up in saltier places.
 - **Two explainers:** `code/explain.py` is new. "Start here" says what the worm is in about a minute. The second one says what we are doing, how we test it, and what doesn't work yet.
 
+- **Long video 2, finished:** 10 minutes 26 seconds.
+- **What we're doing and why, finished:** 2 minutes 31 seconds.
+- **Long video 3, finished:** 5 minutes 16 seconds. One voice line was added over a slow stretch of the smell story. The planning script in `scripts` made way for the spoken words with their times.
+- **Shorts for every day:** `code/daily.py` is new. It holds 25 of 30 more Shorts, each with its own story and its own picture. While they were laid out, the numbers were counted again from the recordings. Two things were taken out because the recording didn't show them: that tight curls come at the end of a back-up, and that a set of twelve back-ups was all of them.
+- **25 of them finished:** 18 to 27 seconds each. Days 11, 25, 27, 28 and 29 wait for more data.
+- **New recordings:** the worm without its AVA pair, on a shuffled wiring map, and without the 42 added connections.
+
 Two marks to know when reading the numbers: the passing marks are our own, and each success rate is over the same 20 test runs.

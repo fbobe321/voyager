@@ -37,6 +37,7 @@ Run these from the `code` folder.
 | Video | How |
 |---|---|
 | A Short | `python3 shorts.py nose out.mp4` |
+| A Short for one day | `python3 shorts.py d7 out.mp4` (d1 to d30, without d11, d25, d27, d28 and d29, which aren't made yet) |
 | Test pictures only | `python3 shorts.py nose out stills auto` |
 | The 3D hologram tour, wide | `python3 hologram.py out.mp4` |
 | The 3D hologram tour, upright | `HV=1080x1920 python3 hologram.py out.mp4` |
