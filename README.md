@@ -16,7 +16,9 @@ worm302 is a computer simulation of *C. elegans*, a worm one millimeter long. It
 
 No scripted moves. The real wiring map wasn't enough by itself, so we added 42 connections between its cells. Averaged over 20 test runs, version 16 meets our own marks for 16 abilities. Until January 1, 2027 we also counted the turn after a back-up, as a 17th. A fresh check showed that the worm turns about as much without a back-up, so we took it off. The one thing timed by code is defecation, because the model has no gut. It has adult wiring and doesn't learn, and it has not been peer reviewed.
 
-**[Paper (PDF)](https://fbobe321.github.io/voyager/paper/worm302.pdf)** · **[Code, scores and limits](worm302)** · **[All videos](https://www.youtube.com/@voyagerneuroscience-g2s)**
+**[Paper (PDF)](https://fbobe321.github.io/voyager/paper/worm302.pdf)** · **[Paper on arXiv](https://arxiv.org/abs/2612.50854)** · **[Code, scores and limits](worm302)** · **[All videos](https://www.youtube.com/@voyagerneuroscience-g2s)**
+
+The paper is a preprint and has not been peer reviewed. Its first version still says 17 abilities; the count is now 16, because the turn after a back-up no longer counts.
 
 ![The worm backs away from a touch on the nose, with its nerve cells below. Gold cells are active.](docs/images/worm302-nose-touch.jpg)
 

@@ -2,6 +2,8 @@
 
 A network of all 302 neurons of the adult hermaphrodite, wired from the published connectome, moves a 25-segment body on a simulated plate with food, smells, salt, CO2, light, warmth and touch. Adult wiring, learning off. Not peer reviewed.
 
+**Paper:** [PDF](https://fbobe321.github.io/voyager/paper/worm302.pdf) · [arXiv:2612.50854](https://arxiv.org/abs/2612.50854). The paper is a preprint and has not been peer reviewed. Its first version still says 17 abilities; the count is now 16, because the turn after a back-up no longer counts.
+
 **Read this first.** On top of the wiring map we added 42 connections by hand (`LINES.md`). They supply 79 to 95% of the drive to the command neurons, and much of the behaviour comes from them, not from the wiring. The paper and the tables here measure how much.
 
 ## What it does

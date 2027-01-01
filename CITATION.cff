@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Voyager (formerly OBRI, the Open Brain Reconstruction Initiative)"
-message: "If you use Voyager, please cite it using these metadata."
+message: "If you use worm302, please cite the paper under preferred-citation. For the rest of Voyager, please cite the software."
 type: software
 authors:
   - name: "The Voyager contributors"
@@ -23,3 +23,21 @@ keywords:
   - reproducible research
 version: "0.1.0"
 date-released: "2026-11-14"
+preferred-citation:
+  type: article
+  title: "How far the wiring goes: added connections carry most of the inborn behavior in a 302-neuron model of C. elegans"
+  authors:
+    - family-names: "Bobe"
+      given-names: "Frank E."
+      name-suffix: "III"
+  year: 2026
+  month: 12
+  date-released: "2026-12-31"
+  version: "1"
+  journal: "arXiv"
+  url: "https://arxiv.org/abs/2612.50854"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.50854"
+      description: "arXiv preprint, version 1"
+  notes: "The paper on worm302. Preprint, not peer reviewed. Version 1 says 17 abilities; the count is now 16, because the turn after a back-up no longer counts."
