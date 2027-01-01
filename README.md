@@ -34,6 +34,16 @@ The paper is a preprint, not peer reviewed. The PDF is version 2, which counts 1
 | Food by smell | [How do digital worms find food by smell?](https://youtu.be/u73q8lDg1Xk) |
 | Defecation | [Yes, even a digital worm has to go](https://youtu.be/u9NdXOuSKfk) |
 | Salt | [48 digital worms, one craving: salt](https://youtu.be/j_T0zRlMEns) |
+| Start here | [Start here: what is this worm?](https://youtu.be/FQOmwRKf8O4) |
+| What we're doing and why | [Building a worm's nervous system in a computer: what we're doing and why](https://youtu.be/QLzwDQKfq_M) |
+| All 16 abilities | [C. elegans simulation: one digital worm, 16 abilities](https://youtu.be/a_b__bspnJY) |
+| Inside its nervous system | [Inside a worm brain simulation: all 302 neurons](https://youtu.be/I2khfv_b0NY) |
+| Ten minutes on a plate | [Digital worm on its plate, 10 minutes, no cuts: C. elegans simulation](https://youtu.be/hBte7X6Gv8I) |
+| All 302 cells | [All 302 neurons of a digital worm](https://youtu.be/a0JbolL1rRI) |
+| Feel, decide, move | [Feel, decide, move: a nervous system in 3 colors](https://youtu.be/bhSNbq5GxCo) |
+| One simulated cell | [Inside one simulated nerve cell](https://youtu.be/BZuZal5RLGw) |
+| 3D tour | [A 3D tour inside a digital worm's nervous system](https://youtu.be/XMCpzzYj64M) |
+| Lifelike worm | [This worm isn't real: a C. elegans simulation](https://youtu.be/JvTCMzrnAzg) |
 
 **[How the videos are made](video-creation)**, with every script, prompt and program.
 
