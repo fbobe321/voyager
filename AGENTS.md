@@ -31,7 +31,7 @@ identity. Every claim is evidence-tagged and scoped; negative results are kept v
 > **Naming note.** The repository's internal development name is **Project V**; you will see
 > `projectv/` as a package directory and occasional "Project V" strings in older docs. The public
 > project name is **Voyager**. Until December 2026 it was **OBRI** (the Open Brain Reconstruction
-> Initiative), so older docs, the `obri/` and `obri_rc/` folders and the OBRI-RC benchmark still
+> Initiative), so older docs, the `obri/` and `obri_rc/` folders and the benchmark's task names still
 > carry that name. They all refer to the same project.
 
 ---
@@ -49,7 +49,7 @@ identity. Every claim is evidence-tagged and scoped; negative results are kept v
 | The reconstruction-capability ladder (R0–R5) | [`docs/RECON_SCOREBOARD.md`](docs/RECON_SCOREBOARD.md) |
 | The experiment catalog | the [`experiments/`](experiments) tree (one dir per `EXP-*`) |
 | The reproducible demo (CPU, < 1 min) | [`experiments/EXP-REPRO-DEMO/`](experiments/EXP-REPRO-DEMO) |
-| The benchmark engine (OBRI-RC spec) | [`obri_rc/`](obri_rc) and [`docs/OBRI_RC_SPEC.md`](docs/OBRI_RC_SPEC.md) |
+| The benchmark engine (Voyager-RC spec) | [`obri_rc/`](obri_rc) and [`docs/OBRI_RC_SPEC.md`](docs/OBRI_RC_SPEC.md) |
 | The evidence/provenance knowledge base | [`orkb/`](orkb) (see [`orkb/README.md`](orkb/README.md)) |
 
 **Clone and orient:**
@@ -70,7 +70,7 @@ database required for the core path.
 ### 2.1 The Framework (simulate / reconstruct / benchmark)
 - `projectv/`, `obri/` — the experiment harness, simulators, and run registry (every run is an
   append-only JSON record; failures are first-class).
-- `obri_rc/` — the **OBRI Reconstruction Challenge** scorer. Every task is scored on **three
+- `obri_rc/` — the **Voyager Reconstruction Challenge** scorer. Every task is scored on **three
   independent levels that are never collapsed into one number**: `E1` output, `E2` functional,
   `E3` mechanistic (mechanistic is reported `not_evaluable` when the ground truth is not
   independently known — never 0 or 1). Spec: [`docs/OBRI_RC_SPEC.md`](docs/OBRI_RC_SPEC.md).

@@ -1,8 +1,7 @@
 # Contributing to Voyager
 
 Thank you for helping reconstruct neural circuits — honestly. Voyager's current focus is a
-simulated worm (worm302), the fly connectome, biologically-grounded plasticity on real
-wiring, and the OBRI Reconstruction Challenge (OBRI-RC) benchmark (see
+simulated worm (worm302) and the Voyager Reconstruction Challenge (Voyager-RC) benchmark (see
 [`README.md`](README.md) and [`docs/SCOREBOARD.md`](docs/SCOREBOARD.md)). Contributions
 range from code and tests to experiments, datasets plumbing, and scientific review.
 
@@ -12,7 +11,7 @@ range from code and tests to experiments, datasets plumbing, and scientific revi
 - **Machine learning** — reconstruction methods, identifiability, representation learning.
 - **Data engineering** — dataset ingestion, provenance, reproducibility, experiment infra.
 - **HPC** — efficient spiking simulation, scaling, acceleration.
-- **Scientific evaluation** — OBRI-RC benchmark tasks, held-out tests, statistics,
+- **Scientific evaluation** — Voyager-RC benchmark tasks, held-out tests, statistics,
   experimental design, independent/adversarial reviews.
 
 Start with issues labeled [`good first issue`](../../issues?q=label%3A%22good+first+issue%22)

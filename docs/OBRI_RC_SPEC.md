@@ -1,7 +1,8 @@
-# OBRI Reconstruction Challenge (OBRI-RC) — Specification v0.1
+# Voyager Reconstruction Challenge (Voyager-RC) — Specification v0.1
 
 **PRD:** v1.8 · **Date:** 2026-11-12 · **Status:** draft spec (local evaluator first; no
-hosted leaderboard yet). Working name OBRI-RC.
+hosted leaderboard yet). Called OBRI-RC until
+January 2027; task names, versions and the `obri_rc/` folder keep that prefix.
 
 > A versioned, open benchmark that measures **how much of a neural generating system can be
 > reconstructed** from realistic measurements — scored on **three independent levels**, never
