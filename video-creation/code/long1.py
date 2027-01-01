@@ -1,4 +1,4 @@
-"""Video 1, one worm and 17 abilities (1920x1080, 30 fps), one file per part. usage: python3 long1.py PART OUT [stills auto|1,2]"""
+"""Video 1, one worm and 16 abilities (1920x1080, 30 fps), one file per part. usage: python3 long1.py PART OUT [stills auto|1,2]"""
 import sys,os,subprocess,hashlib; os.environ['WV']='1920x1080'
 from multiprocessing import Pool
 from wormviz import *
@@ -14,9 +14,9 @@ def say(l):                              # makes the line if it is new, and give
     return sf.info(vf(l)).duration
 SUB=(170,190,214); LITE=(200,210,226)
 act_=lambda R,s:np.clip((R.at(R.cells,s)-.12)/.88,0,1)
-NUM=dict(slow=(10,'Slowing'),eat=(11,'Eating'),search=(12,'Search after food'),speed=(1,'Speed'),straight=(2,'Straight course'),backup=(3,'Back-up'),turn=(4,'Turn'),nose=(5,'Nose touch'),tap=(6,'Tap'),repel=(7,'Harmful chemical'),light=(8,'Light'),food=(9,'Food by smell'),poop=(13,'Defecation'),salt=(14,'Salt'),warm=(15,'Temperature'),co2=(16,'Carbon dioxide'),scent=(17,'Scent of other worms'))
+NUM=dict(slow=(9,'Slowing'),eat=(10,'Eating'),search=(11,'Search after food'),speed=(1,'Speed'),straight=(2,'Straight course'),backup=(3,'Back-up'),nose=(4,'Nose touch'),tap=(5,'Tap'),repel=(6,'Harmful chemical'),light=(7,'Light'),food=(8,'Food by smell'),poop=(12,'Defecation'),salt=(13,'Salt'),warm=(14,'Temperature'),co2=(15,'Carbon dioxide'),scent=(16,'Scent of other worms'))
 def head(c,a=1.,note='real speed'):
-    if PART in NUM: n,l=NUM[PART]; m=text(c,l,48,66,40,a=a,w='Bold'); text(c,f'{n} of 17',48,106,26,color=SUB,a=a,w='Medium')
+    if PART in NUM: n,l=NUM[PART]; m=text(c,l,48,66,40,a=a,w='Bold'); text(c,f'{n} of 16',48,106,26,color=SUB,a=a,w='Medium')
     text(c,'Simulated worm'+(', '+note if note else ''),W-48,62,26,color=LITE,a=.9*a,align='r',w='Medium')
 def cap(c,s,a,y=1030,size=46):
     if a>0: text(c,s,W/2,y,size,a=a,align='c')
@@ -287,7 +287,7 @@ if PART=='search':
         for k in range(1,n): c.drawLine(*map(float,X[k-1]),*map(float,X[k]),P(ORANGE if sm[k]<-.03 else TEAL,a,6))
         c.drawCircle(*map(float,X[0]),12,P(WHITE,a)); text(c,'left food here',float(X[0][0])+24,float(X[0][1])+10,30,a=a); c.drawCircle(*map(float,X[n-1]),9,P(GOLD,a)); text(c,'forward',W-200,980,30,color=TEAL,a=a,align='r',w='Bold'); text(c,'backward',W-48,980,30,color=ORANGE,a=a,align='r',w='Bold'); cap(c,'Back and forth, as if looking for it.',a)
     SC=[(real(R,426.4,[('It leaves the food.',0,4.2),('And it keeps creeping backward.',4.5,99)],[('CEP',G('CEP'),GOLD),('AVA',G('AVA'),ORANGE)],sc=430,under=food,extra=pick),12.,[(.4,'Five minutes later, the same worm leaves its food.'),(4.6,'The cells that felt food go quiet, but the back-up cell A V A stays on. It was on for most of the meal, so this worm has been creeping backward, and it keeps going for more than a minute.')]),(track,6.,[(.2,'Then it goes back and forth, as if it is looking for what it lost. Orange is backward.')]),(bars2('More back-ups after losing food.','Back-ups a minute, over 20 test runs',[('Worms that just left food',4.74,ORANGE),('Worms that never found any',3.08,TEAL)],250,'{:.1f}'),6.,[(.2,'Worms that just left food back up almost five times a minute. Worms that never found any, about three. It met our mark in fourteen of twenty test runs, so this is the other one we are still working on.')])]
-CH=dict(ch1=('Moving','Speed, course, back-ups and turns'),ch2=('Touch and danger','A touch, a tap, a chemical and light'),ch3=('Food','Finding it, eating it, losing it'),ch4=('Sensing its world','Salt, warmth, gas and other worms'))
+CH=dict(ch1=('Moving','Speed, course and back-ups'),ch2=('Touch and danger','A touch, a tap, a chemical and light'),ch3=('Food','Finding it, eating it, losing it'),ch4=('Sensing its world','Salt, warmth, gas and other worms'))
 def ribbon(c,t,a,y0=640,n=420):          # points of light that gather into a ribbon, our own drawing
     g=np.random.default_rng(11); u=g.random((n,4)); q=float(ease(t/3.2))
     for x,y,z,k in u:
@@ -303,14 +303,14 @@ if PART in('open','title','close','outro'):
         return f
 if PART=='open':
     B=Rec(BARE); FD=Rec([r_+f'food_worm2_part{k}of3.npz' for k in(1,2,3)]); RP=Rec(r_+'repel.npz')
-    L1='This is a simulated worm. It has three hundred and two nerve cells, and nobody scripts its moves.'; L2='We gave it seventeen tests. Here is every one, with a look inside at the cells that make it happen.'
+    L1='This is a simulated worm. It has three hundred and two nerve cells, and nobody scripts its moves.'; L2='These are the sixteen tests it passes, one by one, with a look inside at the cells that make it happen.'
     a1=max(6.2,say(L1)+.5); a2=max(6.,say(L2)+.8)
-    SC=[(clip(R,E0-1.4,620,'302 simulated nerve cells'),a1/2,[(.2,L1)]),(clip(B,129.2,520,'No scripted moves'),a1/2,[]),(clip(RP,RP.ev[5][0]-.6,600,'17 tests'),a2/2,[(.1,L2)]),(clip(FD,135.4,480,'And a look inside'),a2/2,[])]
+    SC=[(clip(R,E0-1.4,620,'302 simulated nerve cells'),a1/2,[(.2,L1)]),(clip(B,129.2,520,'No scripted moves'),a1/2,[]),(clip(RP,RP.ev[5][0]-.6,600,'16 tests'),a2/2,[(.1,L2)]),(clip(FD,135.4,480,'And a look inside'),a2/2,[])]
 if PART=='title':
-    def ttl(c,t,d): a=fade(t,-1,d,.7); bg(c,(t*4,0),t); ribbon(c,t,a); b=fade(t,1.6,d,.9); text(c,os.environ.get('TITLE','One worm, 17 abilities'),W/2,430,104,a=b,align='c',w='Medium',disp=True); text(c,'VOYAGER NEUROSCIENCE',W/2,510,34,color=SUB,a=b,align='c',w='Medium')
+    def ttl(c,t,d): a=fade(t,-1,d,.7); bg(c,(t*4,0),t); ribbon(c,t,a); b=fade(t,1.6,d,.9); text(c,os.environ.get('TITLE','One worm, 16 abilities'),W/2,430,104,a=b,align='c',w='Medium',disp=True); text(c,'VOYAGER NEUROSCIENCE',W/2,510,34,color=SUB,a=b,align='c',w='Medium')
     SC=[(ttl,6.,[])]
 if PART=='close':
-    B=Rec(BARE); LL=['That is all seventeen. No scripted moves: three hundred and two simulated nerve cells drive this worm.','The real wiring map was not enough by itself, so we added forty-two connections between its cells. They carry seventy-nine to ninety-five percent of the drive to the cells that choose forward or backward.','Fifteen abilities are steady, and two we are still working on. Next, we want it to rest when it is full, and to learn.','The code is open, and the link is in the description.']; CC=['No scripted moves: 302 simulated nerve cells.','We added 42 connections between its cells.','15 are steady. 2 are still in the works.','github.com/fbobe321/voyager']
+    B=Rec(BARE); LL=['That is all sixteen. No scripted moves: three hundred and two simulated nerve cells drive this worm.','The real wiring map was not enough by itself, so we added forty-two connections between its cells. They carry seventy-nine to ninety-five percent of the drive to the cells that choose forward or backward.','Fourteen abilities are steady, and two we are still working on. Next, we want it to rest when it is full, and to learn.','The code is open, and the link is in the description.']; CC=['No scripted moves: 302 simulated nerve cells.','We added 42 connections between its cells.','14 are steady. 2 are still in the works.','github.com/fbobe321/voyager']
     D_=[say(l)+.7 for l in LL]; O_=[sum(D_[:k])+.4 for k in range(5)]
     def fin(c,t,d):
         a=fade(t,0,d,.6); s=150+t; bg(c,(t*2,0),t); NV.draw(c,act_(B,s),2*math.pi*t/d,W/2,470,2.35,a=a); text(c,'Simulated worm',W-48,62,26,color=LITE,a=.9*a,align='r',w='Medium'); text(c,'All 302 nerve cells. Gold = active now',48,968,24,color=LITE,a=.9*a,w='Medium'); text(c,'Cell shapes: OpenWorm. Layout for display.',W-48,968,20,color=SUB,a=.8*a,align='r',w='Medium')

@@ -31,7 +31,7 @@ Length 27.7 seconds.
 - 0:16.5 to 0:22.5  our mark: 20
 - 0:18.5 to 0:22.5  7 of 20 test runs passed
 - 0:22.5 to 0:27.7  So we don’t claim it.
-- 0:22.5 to 0:27.7  Body touch is not one of our 17 abilities.
+- 0:22.5 to 0:27.7  Body touch is not one of our 16 abilities.
 - 0:22.5 to 0:27.7  github.com/fbobe321/voyager
 
 Times are minutes and seconds. Text that changes with the numbers, like a running clock, is left out.

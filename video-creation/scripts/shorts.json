@@ -28,7 +28,7 @@
   "kind": "turn",
   "name": "Turn",
   "title": "A digital worm backs up, turns and heads back",
-  "first_line": "A simulated C. elegans worm backs up and leaves in a new direction.",
+  "first_line": "One back-up by a simulated C. elegans worm, and the turn that came after it. We don’t count turning as an ability, because over many tests it turns no more after a back-up than at any other time.",
   "recording": "bare plate"
  },
  {
@@ -155,7 +155,7 @@
   "number": "Extra 1",
   "kind": "score",
   "name": "The honest scorecard",
-  "title": "A digital worm’s honest scorecard: 17 abilities, 20 test runs",
+  "title": "A digital worm’s honest scorecard: 16 abilities, 20 test runs",
   "first_line": "How often each ability of a simulated C. elegans worm worked, misses included.",
   "recording": "bare plate for the end card. The dots come from the 20 test runs of version 16"
  },
@@ -335,7 +335,7 @@
   "kind": "d20",
   "name": "Which way",
   "title": "Which way will it go?",
-  "first_line": "Every time a simulated C. elegans worm backs up, it can leave in a new direction.",
+  "first_line": "Twelve back-ups by a simulated C. elegans worm, and where it went after each one. Over many tests, it turns no more after a back-up than at any other time.",
   "recording": "bare plate",
   "more": "New here? Watch “Start here” on this channel first."
  },
@@ -397,8 +397,8 @@
   "number": "Day 27",
   "kind": "d27",
   "name": "The map switched off",
-  "title": "It still does 10 of 17 with its wiring map off",
-  "first_line": "We switched off every connection that comes from the wiring map. Ten of the 17 abilities still passed, because the parts we built around the map carry them.",
+  "title": "It still does 10 of 16 with its wiring map off",
+  "first_line": "We switched off every connection that comes from the wiring map. Ten of the 16 abilities still passed, because the parts we built around the map carry them.",
   "recording": "bare plate, and bare plate with the map’s connections at zero",
   "more": "New here? Watch “Start here” on this channel first."
  },

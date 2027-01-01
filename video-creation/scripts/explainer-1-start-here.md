@@ -14,5 +14,5 @@ Length 1:02.
 - 0:22  It was the first animal to have its whole nervous system mapped, cell by cell. So we put those cells in a computer, gave them a body, and set it on a plate.
 - 0:33  When a cell lights up, it is active right then. Nobody scripts the moves. The cells switch on, and the body follows.
 - 0:41  The map alone was not enough, so we added forty-two connections of our own. We tell you what works, and what does not.
-- 0:48  So far it can do seventeen things, like backing away from a touch, and finding food by smell.
+- 0:48  So far it can do sixteen things, like backing away from a touch, and finding food by smell.
 - 0:57  Pick one, and see what its nerve cells are doing.

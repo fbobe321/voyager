@@ -110,7 +110,7 @@ if KIND in('turn','backup'):
     def s2(c,t,d):
         a=fade(t,0,d,.4); bg(c,(0,0),t+19); pathview(c,*((S0-1,S0+19) if KIND=='turn' else (180,300)),float(ease(t/2.6)),a,lw=7 if KIND=='turn' else 5); legend(c,a)
         cap(c,'Its path from above.' if KIND=='turn' else 'Two minutes of its path.',a); top(c,a,'Simulated worm, 20 seconds of crawling' if KIND=='turn' else 'Simulated worm, 2 minutes of crawling')
-    if KIND=='turn': SC=[(s1,L1,[(.2,'Nothing touched this simulated worm.'),(5.1,'It stops, and backs up.'),(12.9,'Then it turns around,'),(16.2,'and heads back the way it came.')]),(s2,3.6,[(.2,'Here is its path from above.')]),(endcard(R,146,'It turns after backing up in 17 of 20 test runs.','Runs that met our mark for turning.'),5.2,[(.2,'It met our mark for turning in seventeen of twenty test runs.')])]
+    if KIND=='turn': SC=[(s1,L1,[(.2,'Nothing touched this simulated worm.'),(5.1,'It stops, and backs up.'),(12.9,'Then it turns around,'),(16.2,'and heads back the way it came.')]),(s2,3.6,[(.2,'Here is its path from above.')]),(endcard(R,146,'We don\u2019t count turning as an ability.','This is one moment. Over many tests, it turns no more after a back-up than at any other time.'),5.2,[(.2,'This is one moment. Over many tests, it turns no more after a back-up than at any other time. So we do not count turning as an ability.')])]
     else: SC=[(s1,L1,[(.2,'Nothing touched this simulated worm.'),(5.1,'It backs up on its own. The forward cells go quiet, and the back-up cells switch on.')]),(s2,4.6,[(.2,'Two minutes from above. Orange is where it moved backward.')]),(endcard(R,146,'It backs up about 3 times a minute.','On an empty plate, in all 20 test runs.'),5.2,[(.2,'It backs up about three times a minute, in all twenty test runs.')])]
 if KIND=='speed':
     S0=146.6; C0=None
@@ -248,9 +248,9 @@ if KIND in SENSE:
     SC=[(s1,11. if KIND!='food' else 13.5,[(.2,K['v'][0]),('+.35',K['v'][1])]),(s2,8.,[(.2,K['v'][2]),('+.4',K['v'][3])]),(endcard(R,100,K['big'],K['sm']),5.4,[(.2,K['v4'])])]
 if KIND=='score':
     R=Rec(BARE); NV=Nerves(R.names); PL=Plate(R,0,0,W,H)
-    AB=['speed','straight course','back-up','turn','nose touch','tap','harmful chemical','light','food by smell','slowing on food','eating','search after food','defecation','salt','temperature','CO2','scent of other worms']
-    MISS={7101:['harmful chemical'],7102:['turn','nose touch'],7103:['nose touch'],7105:['nose touch'],7107:['search after food','nose touch'],7109:['light'],7111:['turn','nose touch'],7112:['search after food','nose touch'],7114:['nose touch'],7115:['nose touch'],7116:['turn','search after food'],7117:['search after food'],7119:['search after food'],7120:['search after food']}
-    CNT={a:sum(a not in MISS.get(k,[]) for k in range(7101,7121)) for a in AB}; assert [CNT[a] for a in AB]==[20,20,20,17,12,20,19,19,20,20,20,14,20,20,20,20,20]
+    AB=['speed','straight course','back-up','nose touch','tap','harmful chemical','light','food by smell','slowing on food','eating','search after food','defecation','salt','temperature','CO2','scent of other worms']
+    MISS={7101:['harmful chemical'],7102:['nose touch'],7103:['nose touch'],7105:['nose touch'],7107:['search after food','nose touch'],7109:['light'],7111:['nose touch'],7112:['search after food','nose touch'],7114:['nose touch'],7115:['nose touch'],7116:['search after food'],7117:['search after food'],7119:['search after food'],7120:['search after food']}
+    CNT={a:sum(a not in MISS.get(k,[]) for k in range(7101,7121)) for a in AB}; assert [CNT[a] for a in AB]==[20,20,20,12,20,19,19,20,20,20,14,20,20,20,20,20]
     LAB={'defecation':'going to the toilet','slowing on food':'slowing on food','CO2':'avoiding CO2','scent of other worms':'avoiding others\u2019 scent','turn':'turning','back-up':'backing up','salt':'finding salt','temperature':'finding cooler spots'}
     def board(c,a,u,hi=None,cols=None):
         for r,ab in enumerate(AB):
@@ -259,10 +259,10 @@ if KIND=='score':
                 if q>u*20: break
                 ok=ab not in MISS.get(7101+q,[]); x=404+q*27; kk=k*(1. if cols is None or q in cols else .25); (c.drawCircle(x,y,9.5,P(GOLD,kk)) if ok else c.drawCircle(x,y,8.5,P(ORANGE,kk,3)))
             if u>=1: text(c,str(CNT[ab]),1010,y+11,30,color=GOLD if CNT[ab]>14 else ORANGE,a=k,align='r',w='Bold')
-    def s1(c,t,d): a=fade(t,-1,d+9,.4); bg(c,(0,0),t); board(c,a,float(min(1,t/(d-1.2)))); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'17 abilities, 20 test runs.',a)
-    def s2(c,t,d): bg(c,(0,0),t+7); board(c,1.,1.,['nose touch','search after food'] if t>2.2 else None); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'15 are steady. 2 are not.',fade(t,.05,99,.25))
-    def s3(c,t,d): bg(c,(0,0),t+13); board(c,1-fade(t,d-.3,99,.3),1.,None,[q for q in range(20) if 7101+q not in MISS]); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'6 of 20 runs met all 17.',fade(t,.05,99,.25))
-    SC=[(s1,6.,[(.2,'We tested this simulated worm twenty times, on seventeen abilities.')]),(s2,6.,[(.2,'Fifteen are steady. Two are not. Nose touch passed twelve times, and search after food fourteen.')]),(s3,4.5,[(.2,'Six of the twenty runs met all seventeen. The average run met sixteen.')]),(endcard(R,146,'What it can\u2019t do yet','Answer a touch on the tail, rest when full, feel its own body, or learn.'),6.,[(.2,'It still can not answer a touch on the tail well, rest when it is full, feel its own body, or learn.')])]
+    def s1(c,t,d): a=fade(t,-1,d+9,.4); bg(c,(0,0),t); board(c,a,float(min(1,t/(d-1.2)))); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'16 abilities, 20 test runs.',a)
+    def s2(c,t,d): bg(c,(0,0),t+7); board(c,1.,1.,['nose touch','search after food'] if t>2.2 else None); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'14 are steady. 2 are not.',fade(t,.05,99,.25))
+    def s3(c,t,d): bg(c,(0,0),t+13); board(c,1-fade(t,d-.3,99,.3),1.,None,[q for q in range(20) if 7101+q not in MISS]); top(c,1.,'One dot is one test run. Gold = met our mark'); cap(c,'6 of 20 runs met all 16.',fade(t,.05,99,.25))
+    SC=[(s1,6.,[(.2,'We tested this simulated worm twenty times, on sixteen abilities.')]),(s2,6.,[(.2,'Fourteen are steady. Two are not. Nose touch passed twelve times, and search after food fourteen.')]),(s3,4.5,[(.2,'Six of the twenty runs met all sixteen. The average run met about fifteen.')]),(endcard(R,146,'What it can\u2019t do yet','Answer a touch on the tail, turn more after a back-up, rest when full, feel its own body, or learn.'),6.,[(.2,'It still can not answer a touch on the tail well, turn more after a back-up, rest when it is full, feel its own body, or learn.')])]
 if KIND[0]=='d' and KIND[1:].isdigit(): exec(open(os.path.dirname(os.path.abspath(__file__))+'/daily.py').read())     # the thirty daily Shorts: d1 to d30
 # voices, then the length of every scene from the voice
 import hashlib,soundfile as sf

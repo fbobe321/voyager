@@ -49,6 +49,8 @@ Run these from the `code` folder.
 | One story of long video 3 | `python3 walkthrough.py nose parts/nose.mp4` (nose, turn, smell, added, end) |
 | Long video 3 put together | `python3 assemble.py parts out.mp4 open title nose turn3 smell plate added end outro` |
 
+The part `turn` of long video 1 still works, but it is no longer in the video, because turning is off the list (see `CHANGES.md`).
+
 The names for Shorts are speed, straight, backup, turn, nose, tap, repel (harmful chemical), light, food, slow, eat, search, poop (defecation), salt, warm, co2, scent, cells and score. Each page in `scripts` gives the exact line.
 
 `python3 write_scripts.py` writes the pages in `scripts` again from the programs, so the words there always match the videos.

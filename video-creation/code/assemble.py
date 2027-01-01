@@ -2,7 +2,7 @@
 usage: python3 assemble.py FOLDER_OF_PARTS OUT.mp4 [part names, in order]. Without names, the parts of long video 1."""
 import sys,os,json,subprocess,numpy as np,soundfile as sf
 D,OUT=sys.argv[1],sys.argv[2]; HOME=os.environ.get('WORM_VIDEOS',os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'; SR=48000
-ORDER='open title ch1 speed straight backup turn ch2 nose tap repel light ch3 food slow eat search poop ch4 salt warm co2 scent close outro'.split() if len(sys.argv)<4 else sys.argv[3:]
+ORDER='open title ch1 speed straight backup ch2 nose tap repel light ch3 food slow eat search poop ch4 salt warm co2 scent close outro'.split() if len(sys.argv)<4 else sys.argv[3:]
 rd=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-i',f,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,'f4').reshape(-1,2).astype(float)
 J=[json.load(open(f'{D}/{p}.mp4.json')) for p in ORDER]; ST=np.r_[0,np.cumsum([j['len'] for j in J])]; n=int(ST[-1]*SR); vo=np.zeros(n); bed=np.zeros((n,2)); t=np.arange(n)/SR
 def put(x,a,at,g=1.): i=int(at*SR); m=min(len(a),n-i); x[i:i+m]+=a[:m]*g

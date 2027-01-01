@@ -6,7 +6,7 @@
 
 **Recording:** bare plate
 
-Length 28.2 seconds.
+Length 32.2 seconds.
 
 ## Voice
 
@@ -15,7 +15,7 @@ Length 28.2 seconds.
 - 0:12.9  Then it turns around,
 - 0:16.2  and heads back the way it came.
 - 0:19.6  Here is its path from above.
-- 0:23.2  It met our mark for turning in seventeen of twenty test runs.
+- 0:23.2  This is one moment. Over many tests, it turns no more after a back-up than at any other time. So we do not count turning as an ability.
 
 ## On screen
 
@@ -33,16 +33,16 @@ Length 28.2 seconds.
 - 0:20.0 to 0:23.0  start
 - 0:20.0 to 0:23.0  forward
 - 0:20.0 to 0:23.0  backward
-- 0:23.5 to 0:28.2  It turns after backing up in 17 of 20 test runs.
-- 0:23.5 to 0:28.2  Runs that met our mark for turning.
-- 0:23.5 to 0:28.2  github.com/fbobe321/voyager
+- 0:23.5 to 0:32.2  We don’t count turning as an ability.
+- 0:23.5 to 0:32.2  This is one moment. Over many tests, it turns no more after a back-up than at any other time.
+- 0:23.5 to 0:32.2  github.com/fbobe321/voyager
 
 Times are minutes and seconds. Text that changes with the numbers, like a running clock, is left out.
 
 ## Description
 
 ```
-A simulated C. elegans worm backs up and leaves in a new direction.
+One back-up by a simulated C. elegans worm, and the turn that came after it. We don’t count turning as an ability, because over many tests it turns no more after a back-up than at any other time.
 
 This is a computer simulation with adult wiring and learning off. Some connections between its cells were added by hand.
 

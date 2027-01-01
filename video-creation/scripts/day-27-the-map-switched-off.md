@@ -1,6 +1,6 @@
 # Day 27: The map switched off
 
-**Title:** It still does 10 of 17 with its wiring map off
+**Title:** It still does 10 of 16 with its wiring map off
 
 **Make it:** `python3 shorts.py d27 "Day 27 The map switched off.mp4"`
 
@@ -12,7 +12,7 @@ Length 23.5 seconds.
 
 - 0:00.2  What if we switch off the wiring map in this simulated worm? Every link that comes from the map.
 - 0:05.5  It hardly gets anywhere.
-- 0:09.2  But ten of its seventeen abilities still pass their tests. Two come and go, and five are gone.
+- 0:09.2  But ten of its sixteen abilities still pass their tests. Two come and go, and four are gone.
 - 0:17.2  So those ten do not come from the map. They come from the parts that we built around it.
 
 ## On screen
@@ -24,7 +24,7 @@ Length 23.5 seconds.
 - 0:04.5 to 0:09.0  wiring map off
 - 0:06.0 to 0:09.0  2.5 mm in 6 minutes. With the map, 24.4
 - 0:09.0 to 0:17.0  5 test runs with the wiring map off
-- 0:09.0 to 0:17.0  10 of 17 still pass.
+- 0:09.0 to 0:17.0  10 of 16 still pass.
 - 0:09.5 to 0:17.0  straight course
 - 0:09.5 to 0:17.0  eating
 - 0:09.5 to 0:17.0  search after food
@@ -39,9 +39,8 @@ Length 23.5 seconds.
 - 0:12.5 to 0:17.0  nose touch
 - 0:13.5 to 0:17.0  speed
 - 0:13.5 to 0:17.0  back-up
-- 0:13.5 to 0:17.0  turn
 - 0:13.5 to 0:17.0  food by smell
-- 0:14.0 to 0:17.0  scent of other worms
+- 0:13.5 to 0:17.0  scent of other worms
 - 0:17.5 to 0:23.5  So those 10 don’t come from the map.
 - 0:17.5 to 0:23.5  They come from the parts we built around it. That is why we run this test.
 - 0:17.5 to 0:23.5  github.com/fbobe321/voyager
@@ -51,7 +50,7 @@ Times are minutes and seconds. Text that changes with the numbers, like a runnin
 ## Description
 
 ```
-We switched off every connection that comes from the wiring map. Ten of the 17 abilities still passed, because the parts we built around the map carry them.
+We switched off every connection that comes from the wiring map. Ten of the 16 abilities still passed, because the parts we built around the map carry them.
 
 New here? Watch “Start here” on this channel first.
 

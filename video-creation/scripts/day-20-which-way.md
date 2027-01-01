@@ -6,13 +6,13 @@
 
 **Recording:** bare plate
 
-Length 21.2 seconds.
+Length 22.5 seconds.
 
 ## Voice
 
 - 0:00.2  Every time this simulated worm backs up, it can leave in a new direction. The needle shows how far it turned.
 - 0:07.2  Here are twelve of them, from six minutes. Some are small, some send it right back where it came from.
-- 0:16.2  So backing up is not only an escape. It is also a way to try somewhere else.
+- 0:16.2  But here is the catch. Over many tests, it turns no more after a back-up than at any other time.
 
 ## On screen
 
@@ -51,16 +51,16 @@ Length 21.2 seconds.
 - 0:14.5 to 0:16.0  Back-up 12 of 12
 - 0:14.5 to 0:15.0  33°
 - 0:15.0 to 0:16.0  119°
-- 0:16.5 to 0:21.2  Backing up is a new roll of the dice.
-- 0:16.5 to 0:21.2  New headings: anywhere from 30 to 178 degrees off.
-- 0:16.5 to 0:21.2  github.com/fbobe321/voyager
+- 0:16.5 to 0:22.5  It wanders just as much without one.
+- 0:16.5 to 0:22.5  Over many tests, it turns no more after a back-up than at any other time.
+- 0:16.5 to 0:22.5  github.com/fbobe321/voyager
 
 Times are minutes and seconds. Text that changes with the numbers, like a running clock, is left out.
 
 ## Description
 
 ```
-Every time a simulated C. elegans worm backs up, it can leave in a new direction.
+Twelve back-ups by a simulated C. elegans worm, and where it went after each one. Over many tests, it turns no more after a back-up than at any other time.
 
 New here? Watch “Start here” on this channel first.
 
