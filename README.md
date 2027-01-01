@@ -73,8 +73,7 @@ focus. The results, including the ones that failed, are in
 
 ```bash
 git clone https://github.com/fbobe321/voyager && cd voyager
-python -m venv .venv && .venv/bin/pip install -e .[dev]   # numpy, scipy, pytest
-.venv/bin/python -m pytest -q                              # fast suite (data tests skip)
+python -m venv .venv && .venv/bin/pip install -e .   # numpy, scipy
 ```
 
 **Self-contained reproducible demo** — no data, no connectome, no GPU; shows *output ≠ internal*:
