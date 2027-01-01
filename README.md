@@ -18,7 +18,7 @@ No scripted moves. The real wiring map wasn't enough by itself, so we added 42 c
 
 **[Paper (PDF)](https://fbobe321.github.io/voyager/paper/worm302.pdf)** · **[Paper on arXiv](https://arxiv.org/abs/2612.50854)** · **[Code, scores and limits](worm302)** · **[All videos](https://www.youtube.com/@voyagerneuroscience-g2s)**
 
-The paper is a preprint and has not been peer reviewed. Its first version still says 17 abilities; the count is now 16, because the turn after a back-up no longer counts.
+The paper is a preprint, not peer reviewed. The PDF is version 2, which counts 16 abilities. Version 1 on arXiv said 17, because it also counted the turn after a back-up. Version 2 appears there once arXiv posts it.
 
 ![The worm backs away from a touch on the nose, with its nerve cells below. Gold cells are active.](docs/images/worm302-nose-touch.jpg)
 

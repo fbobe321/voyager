@@ -32,12 +32,12 @@ preferred-citation:
       name-suffix: "III"
   year: 2026
   month: 12
-  date-released: "2026-12-31"
-  version: "1"
+  date-released: "2027-01-01"
+  version: "2"
   journal: "arXiv"
   url: "https://arxiv.org/abs/2612.50854"
   identifiers:
     - type: other
       value: "arXiv:2612.50854"
-      description: "arXiv preprint, version 1"
-  notes: "The paper on worm302. Preprint, not peer reviewed. Version 1 says 17 abilities; the count is now 16, because the turn after a back-up no longer counts."
+      description: "arXiv preprint. Version 1 is from December 31, 2026; version 2 appears there once arXiv posts it."
+  notes: "The paper on worm302. Preprint, not peer reviewed. The PDF at https://fbobe321.github.io/voyager/paper/worm302.pdf is version 2, which counts 16 abilities. Version 1 on arXiv said 17, because it also counted the turn after a back-up."
