@@ -341,3 +341,89 @@ if DAY==30:                              # inside one simulated nerve cell
         for k in range(302): x,y=112+(k%17)*53.5,530+(k//17)*50; v=float(lv[k]); c.drawRect(skia.Rect(x-17,y-17,x+17,y+17),P((90,120,165),.5*a,2)); c.drawRect(skia.Rect(x-17,y+17-34*v,x+17,y+17),P(GOLD if v>.5 else (120,140,175),.95*a))
         cap(c,'302 buckets, 40 times a second.',a)
     SC=[(lambda c,t,d:bucket(c,t,d,0,'A nerve cell is like a bucket.'),6.5,[(.2,'In our simulation, a nerve cell works a bit like a bucket. Other cells pour in. When it is full, it tips, and that means on.')]),(lambda c,t,d:bucket(c,t,d,1,'Used too much, it gets tired.'),7.2,[(.2,'If it tips again and again, it gets tired, and fills less each time.')]),(many,6.,[(.2,'Now do that three hundred and two times, forty times a second. That is the whole brain.')]),(close('Simple parts, and a real worm\u2019s wiring.','Plus 42 connections we added ourselves.'),5.,[(.2,'Simple parts, wired like a real worm, with a little help from us.')])]
+if DAY==11:                              # 95 muscles as piano keys
+    z=np.load(HOME+'recordings/muscle.npz'); bw=np.flatnonzero(z['dv']!=0); ro_,dv_=z['row'][bw],z['dv'][bw]; MU=np.concatenate([np.load(f)['film_muscles'] for f in BARE]).astype(float)/255; assert len(bw)==95
+    KB=[np.stack([MU[:,(ro_==r)&(dv_==s)].mean(1) for r in range(24)],1) for s in(1,-1)]
+    def keys(c,t,d,s0,sp,cp,mode):
+        s=s0+t*sp; a=fade(t,-1,d+9,.4); bg(c,(0,0),s0); note(c,'Simulated worm, '+('real speed' if sp==1 else f'{1/sp:.0f} times slower')+'. One key: a left and a right muscle',a); PL.draw(c,s,420,off=(0,690-H/2),nv=NV,act=act_(R,s),a=a,grid=False,scale_bar=False,mark=False,trail=2); x0,kw=72,39.; T_,B_=930,1430; j=int(np.clip(round(s*40),0,len(MU)-1)); m=[k[j] for k in KB]; bal=m[0]-m[1]
+        for q,(y,C,l) in enumerate(((T_,ORANGE,'back'),(B_,(120,175,255),'belly'))):
+            for r in range(24):
+                v=float(m[q][r]); h=40+130*v; Y=y if q==0 else y-h; c.drawRoundRect(skia.Rect(x0+r*kw+3,Y,x0+(r+1)*kw-3,Y+h),9,9,P(tuple(i*(1-v)+k*v for i,k in zip((38,54,92),C)),a))
+            text(c,l,x0+4,y-16 if q==0 else y+42,32,color=C,a=a,w='Bold')
+        text(c,'head',W-72,T_-16,28,color=GRAY,a=0,align='r'); y=(T_+B_)/2; pts=np.array([(x0+(r+.5)*kw,y-62*float(bal[r])) for r in range(24)]); g=np.linspace(0,23,120); f_=lambda k:np.interp(g,np.arange(24),np.convolve(np.pad(pts[:,k],1,'edge'),[.2,.6,.2],'valid')); path(c,np.stack([f_(0),f_(1)],1),P(TEAL,.35*a,16,blur=8)); path(c,np.stack([f_(0),f_(1)],1),P(TEAL,a,6)); text(c,'head',W-72,B_+42,28,color=GRAY,a=0,align='r')
+        text(c,'to the tail',W-72,B_+42,32,color=LT,a=a,align='r',w='Medium'); text(c,'from the head',W-72,T_-16,32,color=LT,a=0,align='r'); cap(c,cp,a)
+        if mode==1:
+            r=15; u=float(ease(t/.5)); c.drawRoundRect(skia.Rect(x0+(r-1)*kw-4,T_-8,x0+(r+2)*kw+4,B_+8),14,14,P(WHITE,.9*u*a,4))
+        if mode==2: X=x0+kw*24*((t*.5)%1.); c.drawLine(X,y,X+70,y,P(WHITE,0))
+    SC=[(lambda c,t,d:keys(c,t,d,146.,1.,'95 muscles, played like keys.',0),7.,[(.2,'This simulated worm crawls with ninety-five muscles. Here they are like piano keys, its back on top and its belly below.')]),(lambda c,t,d:keys(c,t,d,155.,.2,'Back and belly take turns.',1),7.,[(.2,'Watch one spot. The back pulls, then the belly pulls, and then the back again.')]),(lambda c,t,d:keys(c,t,d,158.,.2,'And the turn runs to the tail.',2),7.,[(.2,'Each spot does it a moment after the one in front. So the pull runs down the body, and that is the wave.')]),(close('A crawl is muscles taking turns.','About 1.7 waves a second here. A real worm makes about one every 2 seconds.'),5.5,[(.2,'Ours makes that wave more than three times as fast as a real worm does.')])]
+if DAY==25:                              # the wiring map draws itself
+    z=np.load(HOME+'recordings/conn_full.npz'); assert [str(x) for x in z['names']]==R.names; od=np.argsort(np.argsort(NV.soma[:,0])); XX=60+od/301*(W-120); j_,i_=np.nonzero(z['chem']); k_=np.argsort(np.random.default_rng(25).random(len(i_))); CH=np.stack([XX[i_],XX[j_]],1)[k_]; i2,j2=np.nonzero(np.triu(z['gap'],1)); k2=np.argsort(np.random.default_rng(26).random(len(i2))); GP=np.stack([XX[i2],XX[j2]],1)[k2]; assert (len(CH),len(GP))==(3671,1093); YM=1010; NG=60
+    def arcs(P0,up): 
+        out=[]
+        for q in np.array_split(P0,NG):
+            p=skia.Path()
+            for a,b in q: x0,x1=min(a,b),max(a,b); h=max(3.,(x1-x0)*.86); p.addArc(skia.Rect(x0,YM-h/2,x1,YM+h/2),180 if up else 0,180)
+            out.append(p)
+        return out
+    YT=0; AC,AG=arcs(CH,True),arcs(GP,False)
+    def amap(c,t,d,mode,cp):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+mode*7); u=float(np.clip((t-.2)/(d*.72),0,1)); nc=u if mode==0 else 1.; ng=0. if mode==0 else u if mode==1 else 1.; dm=1. if mode<2 else 1-.72*float(ease((t-.3)/1.2)); note(c,'Every dot is a nerve cell, from head to tail',a)
+        for k in range(int(NG*nc)): c.drawPath(AC[k],P(tuple(i+(j-i)*k/NG for i,j in zip(TEAL,(120,235,190))),(.17 if mode else .2)*a*dm,1.5))
+        for k in range(int(NG*ng)): c.drawPath(AG[k],P((190,150,255),.34*a*dm,1.6))
+        for x in XX: c.drawCircle(float(x),YM,2.6,P(GOLD,a))
+        if mode<2: v,l,C,Y=((int(3671*nc),'pairs linked by chemicals',TEAL,470) if mode==0 else (int(1093*ng),'pairs linked by electricity',(190,150,255),1420)); text(c,f'{v:,}',CX,Y+(48 if mode==0 else 0),110,color=C,a=a,align='c',w='Bold'); text(c,l,CX,Y+(112 if mode==0 else 64),38,color=LT,a=a,align='c',w='Medium')
+        else:
+            for q,(s_,at) in enumerate((('who talks to whom',.5),('how strong each link is',1.7),('what the worm does with it',2.9))): w=float(ease((t-at)/.5)); y=850+q*130; c.drawRoundRect(skia.Rect(150,y-62,W-150,y+38),24,24,P((12,24,48),.92*w*a)); text(c,s_,200,y+4,42,color=WHITE if q==0 else GRAY,a=w*a,w='Bold'); text(c,'yes' if q==0 else 'no',W-185,y+4,42,color=TEAL if q==0 else ORANGE,a=w*a,align='r',w='Bold')
+        cap(c,cp,a)
+    SC=[(lambda c,t,d:amap(c,t,d,0,'A worm\u2019s wiring map.'),7.5,[(.2,'This is the wiring map of a real kind of worm. It has three hundred and two nerve cells, and every arc joins two cells that talk.')]),(lambda c,t,d:amap(c,t,d,1,'Some links are electric.'),6.,[(.2,'Above, they talk with chemicals. Below, one thousand and ninety-three pairs talk with electricity.')]),(lambda c,t,d:amap(c,t,d,2,'What the map tells us.'),7.,[(.2,'It tells us who talks to whom. It does not say how strong each link is, or what the worm does with it.')]),(close('A map is not a worm yet.','Map: Cook and others, 2019, traced from microscope pictures of real worms.'),5.,[(.2,'So a map is not a worm yet. Filling in the rest is our work.')])]
+if DAY==27:                              # the wiring map switched off
+    N7=Rec([r_+f'no_connections_bare_part{k}of2.npz' for k in(1,2)]); PN7=Plate(N7,0,0,W,H); L7=['straight course','eating','search after food','harmful chemical','light','tap','defecation','salt','temperature','carbon dioxide']; X7=['slowing on food','nose touch']; D7=['speed','back-up','turn','food by smell','scent of other worms']
+    CR7=[]
+    for f in('bare_plate_crowd.npz','no_connections_bare_crowd.npz'): z=np.load(r_+f); m=z['all_mid']*float(z['all_mid_scale']); CR7.append(float(np.median(np.linalg.norm(m[-1]-m[0],axis=1))))
+    print('from the start after 6 min',CR7); OFF7=4.2
+    def cut7(c,t,d):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+3); on=t<OFF7; Q,p_=(R,PL) if on else (N7,PN7); s=128.+t if on else 118.+(t-OFF7); fl=math.exp(-max(0,t-OFF7)*7) if not on else 0.; note(c,'Simulated worm, real speed',a); NV.draw(c,act_(Q,s),.3*math.sin(t*.5),CX,700,1.22,a=a); p_.draw(c,s,300,off=(0,1010-H/2),nv=NV,act=act_(Q,s),a=a,grid=False,scale_bar=False,mark=False,trail=3)
+        x,y=CX,1290; C=TEAL if on else ORANGE; c.drawRoundRect(skia.Rect(x-90,y-46,x+90,y+46),46,46,P(C,.9*a)); c.drawCircle(x+(44 if on else -44),y,36,P(WHITE,a)); text(c,'wiring map '+('on' if on else 'off'),CX,y+105,44,color=C,a=a,align='c',w='Bold')
+        if fl>.02: c.drawRect(skia.Rect(0,0,W,H),P(WHITE,.35*fl*a))
+        cap(c,'What if we switch the map off?' if on else 'It hardly gets anywhere.',a)
+        if not on: u=float(ease((t-OFF7-1.2)/.6)); text(c,f'{CR7[1]:.1f} mm in 6 minutes. With the map, {CR7[0]:.1f}',CX,480,38,color=LT,a=u*a,align='c',w='SemiBold')
+    def lamps(c,t,d):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+9); note(c,'5 test runs with the wiring map off',a); al=[(n,0) for n in L7]+[(n,1) for n in X7]+[(n,2) for n in D7]
+        for k,(n,st) in enumerate(al):
+            y=500+k*56; on=[0,3.2,3.9][st]; u=float(ease((t-.2-k*.12)/.3)) if st==0 else float(ease((t-on-(k-10)*.1)/.3)); C=[TEAL,GOLD,(66,80,110)][st]; x=300; c.drawCircle(x,y,30,P(C,(.45 if st<2 else 0)*u*a,blur=12)); c.drawCircle(x,y,17,P(tuple(i*(1-u)+j*u for i,j in zip((40,56,92),C)),a)); text(c,n,x+58,y+13,38,color=WHITE if st==0 else GOLD if st==1 else GRAY,a=(.35+.65*u)*a,w='SemiBold')
+        cap(c,'10 of 17 still pass.',a)
+    SC=[(cut7,9.,[(.2,'What if we switch off the wiring map in this simulated worm? Every link that comes from the map.'),('+.15','It hardly gets anywhere.')]),(lamps,8.,[(.2,'But ten of its seventeen abilities still pass their tests. Two come and go, and five are gone.')]),(close('So those 10 don\u2019t come from the map.','They come from the parts we built around it. That is why we run this test.'),6.5,[(.2,'So those ten do not come from the map. They come from the parts that we built around it.')])]
+if DAY==28:                              # without its dopamine cells
+    F8=Rec(FOOD2); N8=Rec([r_+f'no_dopamine_food_worm2_part{k}of3.npz' for k in(1,2,3)]); dr,at_=food2(); FL=[at_(5,q.body[:,0])>.1 for q in(F8,N8)]; CU=[np.cumsum(f)/len(f) for f in FL]; print('share on food',[float(x[-1]) for x in CU],'speed on food',[float(np.abs(q.v[f]).mean()) for q,f in zip((F8,N8),FL)]); P8=Plate(F8,0,0,W,H); Q8=Plate(N8,0,0,W,H); AV=[]
+    for f in('food_hungry_crowd.npz','no_dopamine_food_crowd.npz'): AV.append(float((np.load(r_+f)['nose_levels'].astype(float)[:,:,5]>.1).mean()))
+    print('average of 48',AV); LB=(('all 302 cells',TEAL),('8 dopamine cells off',ORANGE))
+    def plates(c,t,d):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+3); u=float(np.clip((t-.3)/(d-1.6),0,1)); s=u*F8.t[-1]; z=9.9; note(c,f'Two simulated worms, the same plate, {F8.t[-1]/(d-1.6):.0f} times faster',a)
+        for k,(Q,(l,C)) in enumerate(zip((F8,N8),LB)):
+            x=CX+(-258 if k==0 else 258); y=800; c.save(); c.clipRect(skia.Rect(x-247,y-247,x+247,y+247)); c.drawRect(skia.Rect(x-247,y-247,x+247,y+247),P((14,28,54),a)); dr(c,np.array([25.,25.]),z,x,y,a*1.4 if a<.7 else 1.); n=max(2,int(np.searchsorted(Q.t,s))); q=Q.c[:n:24]; e=np.stack([x+(q[:,0]-25)*z,y-(q[:,1]-25)*z],1); path(c,e,P(C,.35*a,8,blur=4)) if len(e)>1 else None; path(c,e,P(C,a,3.5)) if len(e)>1 else None; c.drawCircle(*map(float,e[-1]),9,P(WHITE,a)); c.restore(); c.drawRect(skia.Rect(x-247,y-247,x+247,y+247),P((110,140,185),.6*a,2)); text(c,l,x,y-272,36,color=C,a=a,align='c',w='Bold')
+            v=float(CU[k][n-1]); text(c,f'{100*v:.0f}%',x,y+345,84,color=C,a=a,align='c',w='Bold'); text(c,'of the time on food',x,y+392,32,color=LT,a=a,align='c',w='Medium')
+        text(c,f'{int(s)//60}:{int(s)%60:02d}',CX,1330,54,color=GOLD,a=a,align='c',w='Bold'); cap(c,'The green patch is food.',a)
+    SP=[float(np.abs(q.v[f]).mean()) for q,f in zip((F8,N8),FL)]
+    def speeds(c,t,d):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+12); note(c,'The same two worms, while they are on food. Real speed',a)
+        for k,(Q,p_,(l,C),s0) in enumerate(zip((F8,N8),(P8,Q8),LB,(262.,208.))):
+            y=680+k*440; s=s0+t; cm=Q.at(Q.cam,s); c.save(); c.clipRect(skia.Rect(0,y-170,W,y+150)); dr(c,cm,330,CX,y,a); p_.draw(c,s,330,off=(0,y-H/2),nv=NV,act=act_(Q,s),a=a,grid=False,scale_bar=False,mark=False,trail=3); c.restore(); text(c,l,70,y+205,38,color=C,a=a,w='Bold'); u=float(ease((t-.6)/1.)); text(c,f'{SP[k]:.2f} mm a second',W-70,y+205,38,a=a*u,align='r',w='Bold'); c.drawRoundRect(skia.Rect(70,y+224,W-70,y+238),7,7,P((30,44,74),a)); c.drawRoundRect(skia.Rect(70,y+224,70+(W-140)*SP[k]/.45*u,y+238),7,7,P(C,a))
+        cap(c,'One slows down. One doesn\u2019t.',a)
+    SC=[(plates,10.,[(.2,'The same simulated worm, on the same plate, twice. On the right, eight nerve cells are switched off, the ones that use dopamine.'),('+.3','The first one stays on its food for more than four minutes. The other crosses a patch and leaves.')]),(speeds,6.5,[(.2,'On food, these cells tell the worm to slow down. Without them, it does not.')]),(close('It can\u2019t feel its food.',f'This pair is a clear example. On average, time on food drops from {100*AV[0]:.0f}% to {100*AV[1]:.0f}%.'),6.,[(.2,'We picked a clear example. Over forty-eight worms, the drop is smaller, from twenty percent of the time to twelve.')])]
+if DAY==29:                              # the ability that did not make it
+    FR,TL=Rec(r_+'front.npz','front'),Rec(r_+'tail.npz','tail'); PF,PT=Plate(FR,0,0,W,H),Plate(TL,0,0,W,H)
+    def bars(c,a,u,v0,v1,C,l0,l1,y=1200):
+        for k,(v,l,K) in enumerate(((v0,l0,C),(v1,l1,(92,112,150)))): Y=y+k*110; w=W-400; c.drawRoundRect(skia.Rect(90,Y,90+w,Y+44),14,14,P((26,40,72),a)); c.drawRoundRect(skia.Rect(90,Y,90+max(20,w*v/100*u),Y+44),14,14,P(K,a)); text(c,l,90,Y-12,32,color=LT,a=a,w='Medium'); text(c,f'{v*u:.0f}%',W-90,Y+40,60,color=K if k==0 else LT,a=a,align='r',w='Bold')
+    def tch(c,t,d,Q,p_,e,ib,C,cp,v0,v1,l0,TT):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+(0 if ib<9 else 8)); s=e-TT+t; note(c,'Simulated worm, real speed. Percent: 20 test runs',a); cy=780; p_.draw(c,s,480,off=(0,cy-H/2),nv=NV,act=act_(Q,s),a=a,grid=False,scale_bar=False,mark=False,trail=3); q=Q.at(Q.body,s)[ib]; cm=Q.at(Q.cam,s); X,Y=CX+float(q[0]-cm[0])*480,cy-float(q[1]-cm[1])*480; w=t-TT
+        if -.9<w<0: c.drawCircle(X,Y,60*(1+-w*1.5),P(WHITE,.8*a*(1+w/.9),4))
+        if 0<=w<1.1:
+            for z_ in(0,.15,.3):
+                if w>z_: c.drawCircle(X,Y,20+(w-z_)*260,P(WHITE,.8*a*max(0,1-(w-z_)/.8),5))
+        u=float(ease((t-TT-1.2)/1.)); bars(c,a*float(ease((t-TT-.8)/.4)),u,v0,v1,C,l0,'with no touch at all'); cap(c,cp,a)
+    def gap(c,t,d):
+        a=fade(t,-1,d+9,.4); bg(c,(0,0),t+15); note(c,'The tail touch, averaged over 20 test runs',a); u=float(ease((t-.3)/1.)); x0,w=110,W-220; X=lambda v:x0+w*v/25; y=880; c.drawRoundRect(skia.Rect(x0,y-50,x0+w,y+50),22,22,P((26,40,72),a)); c.drawRoundRect(skia.Rect(x0,y-50,X(17*u),y+50),22,22,P(ORANGE,a)); text(c,f'{17*u:.0f} points',X(17*u)-24,y+18,50,color=(24,14,8),a=a*u,align='r',w='Bold',shadow=False); z_=float(ease((t-1.6)/.5)); c.drawLine(X(20),y-100,X(20),y+90,P(TEAL,z_*a,8)); text(c,'our mark: 20',X(20),y-122,44,color=TEAL,a=z_*a,align='c',w='Bold'); text(c,'how much more often it speeds up when touched',x0,y+110,36,color=LT,a=a,w='Medium')
+        for k in range(20): m=k<7; h=float(ease((t-2.6-k*.06)/.25)); c.drawCircle(132+(k%10)*90.5,1140+(k//10)*92,28,P(TEAL if m else (52,66,100),h*a))
+        text(c,'7 of 20 test runs passed',CX,1340,46,a=a*float(ease((t-3.8)/.4)),align='c',w='Bold'); cap(c,'Close, but not enough.',a)
+    SC=[(lambda c,t,d:tch(c,t,d,FR,PF,FR.ev[8][0],5,TEAL,'A touch behind the head.',78,13,'it backs away',2.),7.,[(.2,'Touch this simulated worm behind its head, and it usually backs away. That part works.')]),(lambda c,t,d:tch(c,t,d,TL,PT,TL.ev[3][0],19,ORANGE,'A touch near the tail.',59,42,'it speeds up',2.),7.5,[(.2,'Touch it near the tail, and it should speed up. But it often does that with no touch at all.')]),(gap,7.,[(.2,'The gap is seventeen points. We asked for twenty. Counting both touches, only seven of twenty test runs passed.')]),(close('So we don\u2019t claim it.','Body touch is not one of our 17 abilities.'),5.,[(.2,'So body touch is not on our list. We show it anyway, because the misses count too.')])]
+    HITS=[(0,2.),(1,2.)]

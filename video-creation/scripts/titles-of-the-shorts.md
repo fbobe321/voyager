@@ -43,6 +43,7 @@ Cell shapes: Virtual Worm project, OpenWorm.
 | Day 08. One second each | If every nerve cell took one second | Counting this worm’s nerve cells takes 5 minutes. Counting yours takes about 2,700 years. | yes |
 | Day 09. Salt twins | One cell for more salt, its twin for less | ASEL fires when the salt goes up, and ASER fires when it goes down, in a simulated C. elegans worm. | yes |
 | Day 10. In reverse | Five and a half minutes in reverse | On its food, this simulated worm went backward for 339 seconds. A memory we added kept pushing it. | yes |
+| Day 11. Muscle keys | How a worm makes a wave | The 95 muscles of a simulated C. elegans worm as two rows of piano keys, its back on top and its belly below. | yes |
 | Day 12. Guess what breaks | Guess what breaks when we remove these cells | We took cells out of a simulated worm, one kind at a time. Can you guess which ability goes? | yes |
 | Day 13. Oxygen | This worm can feel oxygen | Food uses up oxygen on a worm’s plate, and three kinds of cells in our simulated worm respond to it. | yes |
 | Day 14. Scrambled wiring | We scrambled a worm’s wiring | The same simulated worm on a shuffled wiring map. This is one shuffle of the five we tried, with settings tuned for the real map. | yes |
@@ -56,5 +57,9 @@ Cell shapes: Virtual Worm project, OpenWorm.
 | Day 22. Never full | Why this worm never feels full | A simulated C. elegans worm eats and gets less hungry, but stops just short of full. | yes |
 | Day 23. The quiet cells | The nerve cells that never woke up | 46 of the 302 nerve cells of a simulated C. elegans worm stayed almost silent for six minutes. | yes |
 | Day 24. Stripes | This striped picture is a worm | How to read a worm’s movement at a glance, from the bends of a simulated C. elegans worm. | yes |
+| Day 25. The wiring map | What a worm’s wiring map looks like | The 302 nerve cells of C. elegans, and every pair that is linked: 3,671 by chemicals and 1,093 by electricity. | yes |
 | Day 26. How small | How small is this worm? | One zoom out, from a nerve cell to a 1 millimeter worm to its 5 centimeter world. | yes |
+| Day 27. The map switched off | It still does 10 of 17 with its wiring map off | We switched off every connection that comes from the wiring map. Ten of the 17 abilities still passed, because the parts we built around the map carry them. | yes |
+| Day 28. Without dopamine cells | The worm that can’t feel its food | The same simulated worm on the same plate, with and without its eight dopamine cells. This pair is a clear example: over 48 worms, time on food drops from 20% to 12%. | yes |
+| Day 29. The one that missed | The ability that didn’t make it | A simulated C. elegans worm answers a touch behind its head, but not clearly enough near its tail. So we don’t claim body touch. | yes |
 | Day 30. One simulated cell | Inside one simulated nerve cell | What the computer works out for each of the 302 nerve cells of a simulated worm, 40 times a second. | yes |

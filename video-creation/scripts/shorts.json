@@ -250,6 +250,15 @@
   "more": "New here? Watch “Start here” on this channel first."
  },
  {
+  "number": "Day 11",
+  "kind": "d11",
+  "name": "Muscle keys",
+  "title": "How a worm makes a wave",
+  "first_line": "The 95 muscles of a simulated C. elegans worm as two rows of piano keys, its back on top and its belly below.",
+  "recording": "bare plate, with the muscle table made from Cook et al. 2019",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
   "number": "Day 12",
   "kind": "d12",
   "name": "Guess what breaks",
@@ -367,12 +376,48 @@
   "more": "New here? Watch “Start here” on this channel first."
  },
  {
+  "number": "Day 25",
+  "kind": "d25",
+  "name": "The wiring map",
+  "title": "What a worm’s wiring map looks like",
+  "first_line": "The 302 nerve cells of C. elegans, and every pair that is linked: 3,671 by chemicals and 1,093 by electricity.",
+  "recording": "none. The map is Cook et al. 2019, with the bare plate for the end",
+  "more": "Wiring data: Cook et al. 2019.\n\nNew here? Watch “Start here” on this channel first."
+ },
+ {
   "number": "Day 26",
   "kind": "d26",
   "name": "How small",
   "title": "How small is this worm?",
   "first_line": "One zoom out, from a nerve cell to a 1 millimeter worm to its 5 centimeter world.",
   "recording": "bare plate",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 27",
+  "kind": "d27",
+  "name": "The map switched off",
+  "title": "It still does 10 of 17 with its wiring map off",
+  "first_line": "We switched off every connection that comes from the wiring map. Ten of the 17 abilities still passed, because the parts we built around the map carry them.",
+  "recording": "bare plate, and bare plate with the map’s connections at zero",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 28",
+  "kind": "d28",
+  "name": "Without dopamine cells",
+  "title": "The worm that can’t feel its food",
+  "first_line": "The same simulated worm on the same plate, with and without its eight dopamine cells. This pair is a clear example: over 48 worms, time on food drops from 20% to 12%.",
+  "recording": "food plate, second worm, and the same plate without the dopamine cells",
+  "more": "New here? Watch “Start here” on this channel first."
+ },
+ {
+  "number": "Day 29",
+  "kind": "d29",
+  "name": "The one that missed",
+  "title": "The ability that didn’t make it",
+  "first_line": "A simulated C. elegans worm answers a touch behind its head, but not clearly enough near its tail. So we don’t claim body touch.",
+  "recording": "front and tail touch, and the result tables of version 16",
   "more": "New here? Watch “Start here” on this channel first."
  },
  {

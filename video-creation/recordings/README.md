@@ -36,6 +36,15 @@ They are kept as files and not made again here. The simulation that makes them i
 | v16_scrambled_bare_part1of2.npz | 2.5 MB | film of one worm on the shuffled wiring map, first half. Not used yet |
 | v16_wiring_alone_bare_crowd.npz | 0.3 MB | Our 42 out (day 19), 24 paths without the added connections |
 | v16_wiring_alone_bare_part1of2.npz | 2.6 MB | Our 42 out (day 19), film of one worm, first half |
+| v16_no_connections_bare_part1of2.npz | 2.1 MB | The map switched off (day 27): the wiring map's connections at zero, one worm |
+| v16_no_connections_bare_part2of2.npz | 2.1 MB | The map switched off (day 27): the wiring map's connections at zero, one worm |
+| v16_no_connections_bare_crowd.npz | 0.3 MB | The map switched off (day 27), 24 paths |
+| v16_no_dopamine_food_worm2_part1of3.npz | 2.8 MB | Without dopamine cells (day 28), one worm |
+| v16_no_dopamine_food_worm2_part2of3.npz | 2.7 MB | Without dopamine cells (day 28), one worm |
+| v16_no_dopamine_food_worm2_part3of3.npz | 2.8 MB | Without dopamine cells (day 28), one worm |
+| v16_no_dopamine_food_crowd.npz | 1.6 MB | Without dopamine cells (day 28), 48 worms |
+| v16_front.npz | 3.7 MB | The one that missed (day 29), touch behind the head |
+| v16_tail.npz | 3.7 MB | The one that missed (day 29), touch near the tail |
 
 Checksums (SHA-256):
 
@@ -70,6 +79,17 @@ f0cd1ba159bac994cd228efa61740f01ae27406d249458f5e5dbad83572463a6  v16_scrambled_
 8767f38760c949c45cea5d7747343bca043b9b2e16586c60c1d192ccea995561  v16_scrambled_bare_part1of2.npz
 70247d029ac2edd417e3077b1010e877c521f24d8f0a2c512113f21667553a52  v16_wiring_alone_bare_crowd.npz
 faa7884e831b2a53156f987cf9eb046d52014c21c233302ea258656db4890e3f  v16_wiring_alone_bare_part1of2.npz
+84a940692bd3cbf3e05158a08b44b6e5388b40f6ab2104a2393786793b3ffd4e  v16_no_connections_bare_part1of2.npz
+45bcd2abe1570c244267e2811bf0d6f3843266be5d4eef3e2ed1ee494f0e00b8  v16_no_connections_bare_part2of2.npz
+df6b2bec30d4719ce3b0eecf0fe7e4d41eeee23d684787c236f88476d0f83868  v16_no_connections_bare_crowd.npz
+5f0c13d0c4b0e4b3b0d161131501a7ff0fb3f760ce678946f9d59e02ccabdbd7  v16_no_dopamine_food_worm2_part1of3.npz
+b957ab29d7e3c97a8974abc05e0b227c55cc780724db4d971fc502f0fea2fd6f  v16_no_dopamine_food_worm2_part2of3.npz
+03c78b3f4ae9ae3f787804f30823d00da5135f53ffe43531d6493c089303ee93  v16_no_dopamine_food_worm2_part3of3.npz
+9e74ab1909b5d088c377398b5cf368e6f19e2311eb81a882149a715a1cf72953  v16_no_dopamine_food_crowd.npz
+3c7e20f9bdf9b21ce41f3afb87cc5743e934031b76f635acdb62c65724b1123c  v16_front.npz
+931e70eb8eed9158c65b03de9596d3fc2fa31a9fbc1814b902ec2be3c9ad1b93  v16_tail.npz
 ```
 
 Every worm in a food, salt, warmth, gas or scent run has its own plate, with its own patches in their own places. So the crowds are drawn as 48 small plates and never on one shared map.
+
+Days 11 and 25 also read `muscle.npz` and `conn_full.npz`, the muscle table and the wiring map from Cook et al. 2019. That is other people's data, so it isn't kept here. `inputs/build_wiring.py` in the main code makes both from the published file; put them in this folder.

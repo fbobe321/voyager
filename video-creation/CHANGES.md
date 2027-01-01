@@ -24,7 +24,9 @@
 - **What we're doing and why, finished:** 2 minutes 31 seconds.
 - **Long video 3, finished:** 5 minutes 16 seconds. One voice line was added over a slow stretch of the smell story. The planning script in `scripts` made way for the spoken words with their times.
 - **Shorts for every day:** `code/daily.py` is new. It holds 25 of 30 more Shorts, each with its own story and its own picture. While they were laid out, the numbers were counted again from the recordings. Two things were taken out because the recording didn't show them: that tight curls come at the end of a back-up, and that a set of twelve back-ups was all of them.
-- **25 of them finished:** 18 to 27 seconds each. Days 11, 25, 27, 28 and 29 wait for more data.
+- **25 of them finished:** 18 to 27 seconds each.
+- **The last five for every day:** days 11, 25, 27, 28 and 29. Day 25 was planned as "How a wiring map becomes a worm". That would have left out how much we added, so it now shows only the map and what the map leaves out. Day 29 uses the averages over 20 test runs, not the single filmed run.
+- **What we're doing and why, corrected:** it had said that every connection between the cells was switched off in one test, and that the added connections and the body alone did the rest. Only the wiring map's connections were off. The added ones, the slower chemical signals and the muscle table were still in, so it now says "every connection from the wiring map" and "on what we built around the map". It is 2 minutes 30 seconds long.
 - **New recordings:** the worm without its AVA pair, on a shuffled wiring map, and without the 42 added connections.
 
 Two marks to know when reading the numbers: the passing marks are our own, and each success rate is over the same 20 test runs.
