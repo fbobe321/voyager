@@ -14,7 +14,7 @@
 
 worm302 is a computer simulation of *C. elegans*, a worm one millimeter long. Its 302 simulated nerve cells drive a body that crawls on a simulated plate, with food, smells, salt, light and touch.
 
-No scripted moves. The real wiring map wasn't enough by itself, so we added 42 connections between its cells. Averaged over 20 test runs, version 16 meets our own marks for 17 abilities. The one thing timed by code is defecation, because the model has no gut. It has adult wiring and doesn't learn, and it has not been peer reviewed.
+No scripted moves. The real wiring map wasn't enough by itself, so we added 42 connections between its cells. Averaged over 20 test runs, version 16 meets our own marks for 16 abilities. Until January 1, 2027 we also counted the turn after a back-up, as a 17th. A fresh check showed that the worm turns about as much without a back-up, so we took it off. The one thing timed by code is defecation, because the model has no gut. It has adult wiring and doesn't learn, and it has not been peer reviewed.
 
 **[Paper (PDF)](https://fbobe321.github.io/voyager/paper/worm302.pdf)** · **[Code, scores and limits](worm302)** · **[All videos](https://www.youtube.com/@voyagerneuroscience-g2s)**
 
